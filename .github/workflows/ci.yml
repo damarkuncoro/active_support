@@ -24,6 +24,9 @@ jobs:
       - name: Check formatting
         run: cargo fmt --check
 
+      - name: Build examples
+        run: cargo build --examples
+
       - name: Run tests
         run: cargo test
 

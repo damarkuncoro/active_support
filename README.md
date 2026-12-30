@@ -62,6 +62,18 @@ fn main() {
 }
 ```
 
+## Examples
+
+Run the included examples with Cargo:
+
+```sh
+cargo run --example basic
+cargo run --example crypto
+```
+
+- `examples/basic.rs`: strings, inflection, arrays, and number formatting.
+- `examples/crypto.rs`: `MessageVerifier` and `MessageEncryptor`.
+
 ## Documentation
 
 See `DOCUMENTATION.md` for a full 5W1H reference of every function and usage examples.
