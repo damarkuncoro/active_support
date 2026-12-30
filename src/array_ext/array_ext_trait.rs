@@ -1,7 +1,8 @@
+use crate::array_inquirer::ArrayInquirer;
 use crate::blank::Blank;
 use crate::array_ext::{
-    compact_blank, fifth, forty_two, fourth, from, in_groups, in_groups_of, many, second, sole,
-    split, third, to, to_sentence, without,
+    compact_blank, fifth, forty_two, fourth, from, in_groups, in_groups_of, including, inquiry,
+    many, second, second_to_last, sole, split, third, third_to_last, to, to_sentence, without,
 };
 
 /// Array core extensions from ActiveSupport.
@@ -16,6 +17,10 @@ pub trait ArrayExt<T> {
     fn fifth(&self) -> Option<&T>;
     /// Element at index 41.
     fn forty_two(&self) -> Option<&T>;
+    /// Second-to-last element.
+    fn second_to_last(&self) -> Option<&T>;
+    /// Third-to-last element.
+    fn third_to_last(&self) -> Option<&T>;
     /// Slice from an index.
     fn from(&self, index: isize) -> &[T];
     /// Slice up to an index.
@@ -24,10 +29,25 @@ pub trait ArrayExt<T> {
     fn many(&self) -> bool;
     /// The sole element if exactly one.
     fn sole(&self) -> Option<&T>;
+    /// Return a new `Vec` including `values`.
+    fn including(&self, values: &[T]) -> Vec<T>
+    where
+        T: Clone;
     /// Elements excluding given values.
     fn without(&self, values: &[T]) -> Vec<T>
     where
         T: PartialEq + Clone;
+    /// Alias of `without`, matching `Array#excluding`.
+    fn excluding(&self, values: &[T]) -> Vec<T>
+    where
+        T: PartialEq + Clone,
+    {
+        self.without(values)
+    }
+    /// Wrap in an `ArrayInquirer`.
+    fn inquiry(&self) -> ArrayInquirer<T>
+    where
+        T: Clone;
     /// Remove blank elements.
     fn compact_blank(&self) -> Vec<T>
     where
@@ -66,6 +86,12 @@ impl<T> ArrayExt<T> for [T] {
     fn forty_two(&self) -> Option<&T> {
         forty_two(self)
     }
+    fn second_to_last(&self) -> Option<&T> {
+        second_to_last(self)
+    }
+    fn third_to_last(&self) -> Option<&T> {
+        third_to_last(self)
+    }
     fn from(&self, index: isize) -> &[T] {
         from(self, index)
     }
@@ -78,11 +104,23 @@ impl<T> ArrayExt<T> for [T] {
     fn sole(&self) -> Option<&T> {
         sole(self)
     }
+    fn including(&self, values: &[T]) -> Vec<T>
+    where
+        T: Clone,
+    {
+        including(self, values)
+    }
     fn without(&self, values: &[T]) -> Vec<T>
     where
         T: PartialEq + Clone,
     {
         without(self, values)
+    }
+    fn inquiry(&self) -> ArrayInquirer<T>
+    where
+        T: Clone,
+    {
+        inquiry(self)
     }
     fn compact_blank(&self) -> Vec<T>
     where

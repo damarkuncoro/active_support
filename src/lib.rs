@@ -34,6 +34,22 @@ pub mod time_ext;
 pub mod enumerable_ext;
 /// Object-level helpers.
 pub mod object_ext;
+/// Range core extensions (`overlaps`, `covers_range`, `sole_item`, `to_fs`).
+pub mod range_ext;
+/// Pathname core extensions (`existence`).
+pub mod pathname_ext;
+/// Wrapper for equality inquiries on strings (`StringInquirer`).
+pub mod string_inquirer;
+/// Wrapper for membership inquiries on arrays (`ArrayInquirer`).
+pub mod array_inquirer;
+/// Constant-time string comparison utilities (`SecurityUtils`).
+pub mod security_utils;
+/// Number formatting helpers (`NumberHelper`).
+pub mod number_helper;
+/// String-keyed map with indifferent `&str` / `String` access.
+pub mod hash_with_indifferent_access;
+/// Insertion-ordered options container (`OrderedOptions`).
+pub mod ordered_options;
 
 /// `blank?`/`present?`/`presence` traits.
 pub use blank::{Blank, Present};
@@ -44,13 +60,25 @@ pub use array_ext::ArrayExt;
 /// Hash extension traits.
 pub use hash_ext::{HashExt, HashOptionExt};
 /// Numeric extension traits.
-pub use numeric_ext::{ByteSizeExt, DurationExt, NumericExt, RelativeTimeExt, TimeDurationExt};
+pub use numeric_ext::{
+    ByteSizeExt, DurationExt, IntegerExt, NumericExt, RelativeTimeExt, TimeDurationExt,
+};
 /// Time and date extension traits.
 pub use time_ext::{DateExt, TimeExt};
 /// Enumerable extension trait.
 pub use enumerable_ext::EnumerableExt;
 /// Object extension trait.
 pub use object_ext::ObjectExt;
+/// Range extension trait and error type.
+pub use range_ext::{RangeExt, SoleItemExpectedError};
+/// Pathname extension trait.
+pub use pathname_ext::PathnameExt;
+/// String and array inquiry wrappers.
+pub use string_inquirer::StringInquirer;
+pub use array_inquirer::ArrayInquirer;
+/// Indifferent-access hash and ordered options.
+pub use hash_with_indifferent_access::HashWithIndifferentAccess;
+pub use ordered_options::OrderedOptions;
 /// Inflection trait.
 pub use inflections::Inflector;
 
@@ -66,7 +94,7 @@ pub mod prelude {
     pub use crate::hash_ext::HashExt;
     /// Numeric extension traits.
     pub use crate::numeric_ext::{
-        ByteSizeExt, DurationExt, NumericExt, RelativeTimeExt, TimeDurationExt,
+        ByteSizeExt, DurationExt, IntegerExt, NumericExt, RelativeTimeExt, TimeDurationExt,
     };
     /// Time and date extension traits.
     pub use crate::time_ext::{DateExt, TimeExt};
@@ -74,6 +102,13 @@ pub mod prelude {
     pub use crate::enumerable_ext::EnumerableExt;
     /// Object extension trait.
     pub use crate::object_ext::ObjectExt;
+    /// Range extension trait.
+    pub use crate::range_ext::RangeExt;
+    /// Pathname extension trait.
+    pub use crate::pathname_ext::PathnameExt;
+    /// String and array inquiry wrappers.
+    pub use crate::string_inquirer::StringInquirer;
+    pub use crate::array_inquirer::ArrayInquirer;
     /// Inflection trait.
     pub use crate::inflections::Inflector;
 }

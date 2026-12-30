@@ -1,9 +1,10 @@
 use crate::blank::Blank;
 use crate::inflections::Inflector;
 use crate::str_ext::{
-    at, first, from, indent_with, last, remove, squish, strip_heredoc, to,
-    truncate_with_omission, truncate_words_with_omission,
+    at, exclude, first, from, indent_with, inquiry, last, remove, squish, strip_heredoc, to,
+    truncate_bytes, truncate_with_omission, truncate_words_with_omission,
 };
+use crate::string_inquirer::StringInquirer;
 
 /// String core extensions from ActiveSupport.
 pub trait StrExt: Inflector + Blank {
@@ -41,6 +42,12 @@ pub trait StrExt: Inflector + Blank {
     fn last(&self, n: usize) -> String;
     /// Remove common leading indentation.
     fn strip_heredoc(&self) -> String;
+    /// Inverse of `contains`: true if `pattern` is not present.
+    fn exclude(&self, pattern: &str) -> bool;
+    /// Truncate to at most `max_bytes` UTF-8 bytes without splitting characters.
+    fn truncate_bytes(&self, max_bytes: usize, omission: &str) -> Result<String, String>;
+    /// Wrap in a `StringInquirer`.
+    fn inquiry(&self) -> StringInquirer;
 }
 
 impl StrExt for str {
@@ -76,5 +83,14 @@ impl StrExt for str {
     }
     fn strip_heredoc(&self) -> String {
         strip_heredoc(self)
+    }
+    fn exclude(&self, pattern: &str) -> bool {
+        exclude(self, pattern)
+    }
+    fn truncate_bytes(&self, max_bytes: usize, omission: &str) -> Result<String, String> {
+        truncate_bytes(self, max_bytes, omission)
+    }
+    fn inquiry(&self) -> StringInquirer {
+        inquiry(self)
     }
 }

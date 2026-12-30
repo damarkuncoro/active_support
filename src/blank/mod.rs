@@ -5,6 +5,7 @@ mod impl_bool;
 mod impl_hash_map;
 mod impl_hash_set;
 mod impl_option;
+mod impl_path;
 mod impl_primitives;
 mod impl_slice;
 mod impl_str;

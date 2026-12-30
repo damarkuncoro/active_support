@@ -1,0 +1,29 @@
+use active_support::number_helper::{
+    number_to_currency, number_to_delimited, number_to_human, number_to_human_size,
+    number_to_percentage, number_to_phone, number_to_rounded,
+};
+
+#[test]
+fn number_helper_validation() {
+    assert_eq!(number_to_delimited(1234567.89, ",", "."), "1,234,567.89");
+    assert_eq!(number_to_delimited(-9876.5, ".", ","), "-9.876,5");
+    assert_eq!(number_to_rounded(3.14159, 2), "3.14");
+    assert_eq!(number_to_percentage(99.567, 1), "99.6%");
+    assert_eq!(number_to_currency(1234.5, "$", 2, ",", "."), "$1,234.50");
+    assert_eq!(number_to_currency(-1234.5, "$", 2, ",", "."), "-$1,234.50");
+    assert_eq!(number_to_human_size(1.0, 2), "1 Byte");
+    assert_eq!(number_to_human_size(512.0, 2), "512 Bytes");
+    assert_eq!(number_to_human_size(1024.0, 2), "1 KB");
+    assert_eq!(number_to_human_size(1536.0, 2), "1.5 KB");
+    assert_eq!(number_to_human(123.0, 2), "123");
+    assert_eq!(number_to_human(1234.0, 2), "1.23 Thousand");
+    assert_eq!(number_to_human(2_500_000.0, 2), "2.5 Million");
+    assert_eq!(
+        number_to_phone("1235551234", false, "-", None, None),
+        "123-555-1234"
+    );
+    assert_eq!(
+        number_to_phone("1235551234", true, "-", Some("135"), Some("1")),
+        "+1-(123) 555-1234 x 135"
+    );
+}
