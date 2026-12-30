@@ -23,6 +23,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `inflections`.
 - `pub use titleize::titleize;`
 - `pub use transliterate::transliterate;`
 - `pub use underscore::underscore;`
+- `pub use downcase_first::downcase_first;`
 - `pub use upcase_first::upcase_first;`
 
 ## Contoh penggunaan

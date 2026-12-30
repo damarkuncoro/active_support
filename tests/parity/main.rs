@@ -1,4 +1,5 @@
 use active_support::Inflector;
+use active_support::ObjectExt;
 use active_support::StrExt;
 use std::fs;
 use std::process::{Command, Stdio};
@@ -12,7 +13,11 @@ fn ref_dir() -> String {
 
 fn compatible_ruby(candidate: &str) -> bool {
     Command::new(candidate)
-        .args(["-Ilib", "-e", "require \"active_support\"; require \"active_support/message_verifier\""])
+        .args([
+            "-Ilib",
+            "-e",
+            "require \"active_support\"; require \"active_support/message_verifier\"",
+        ])
         .current_dir(ref_dir())
         .stderr(Stdio::null())
         .status()
@@ -149,6 +154,72 @@ fn parity_number_to_phone() {
     let code = r#"require "active_support"; require "active_support/number_helper"; puts ActiveSupport::NumberHelper.number_to_phone("5551234")"#;
     let expected = ruby_eval(code);
     let actual = active_support::number_helper::number_to_phone("5551234", false, "-", None, None);
+    assert_eq!(actual, expected);
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_upcase_first() {
+    for input in ["what a lovely day", "W", ""] {
+        let code = format!(
+            "require \"active_support\"; require \"active_support/core_ext/string\"; puts \"{}\".upcase_first",
+            input
+        );
+        let expected = ruby_eval(&code);
+        assert_eq!(input.upcase_first(), expected, "upcase_first({})", input);
+    }
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_downcase_first() {
+    for input in ["If they enjoyed The Matrix", "I", ""] {
+        let code = format!(
+            "require \"active_support\"; require \"active_support/core_ext/string\"; puts \"{}\".downcase_first",
+            input
+        );
+        let expected = ruby_eval(&code);
+        assert_eq!(
+            input.downcase_first(),
+            expected,
+            "downcase_first({})",
+            input
+        );
+    }
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_squish() {
+    for input in ["  foo   bar  ", "foo\n\tbar", ""] {
+        let code = format!(
+            "require \"active_support\"; require \"active_support/core_ext/string\"; puts \"{}\".squish",
+            input
+        );
+        let expected = ruby_eval(&code);
+        assert_eq!(input.squish(), expected, "squish({})", input);
+    }
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_presence_in() {
+    let values = [1, 2, 3];
+
+    let code = r#"require "active_support"; require "active_support/core_ext/object/inclusion"; puts 2.presence_in([1, 2, 3])"#;
+    let expected = ruby_eval(code);
+    let actual = 2_i32
+        .presence_in(&values)
+        .map(|value| value.to_string())
+        .unwrap_or_default();
+    assert_eq!(actual, expected);
+
+    let code = r#"require "active_support"; require "active_support/core_ext/object/inclusion"; puts 9.presence_in([1, 2, 3])"#;
+    let expected = ruby_eval(code);
+    let actual = 9_i32
+        .presence_in(&values)
+        .map(|value| value.to_string())
+        .unwrap_or_default();
     assert_eq!(actual, expected);
 }
 

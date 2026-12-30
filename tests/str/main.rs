@@ -123,6 +123,13 @@ fn inflections_extra_helpers() {
     assert_eq!("W".upcase_first(), "W");
     assert_eq!("".upcase_first(), "");
 
+    assert_eq!(
+        "If they enjoyed The Matrix".downcase_first(),
+        "if they enjoyed The Matrix"
+    );
+    assert_eq!("I".downcase_first(), "i");
+    assert_eq!("".downcase_first(), "");
+
     assert_eq!("Ærøskøbing".transliterate("?"), "AEroskobing");
     assert_eq!("café résumé naïve".transliterate("?"), "cafe resume naive");
     assert_eq!("Straße".transliterate("?"), "Strasse");

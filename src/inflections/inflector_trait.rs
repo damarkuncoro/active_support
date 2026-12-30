@@ -1,7 +1,7 @@
 use super::{
-    camelize, classify, dasherize, deconstantize, demodulize, foreign_key, humanize, ordinal,
-    ordinalize, parameterize, pluralize, singularize, tableize, titleize, transliterate,
-    underscore, upcase_first,
+    camelize, classify, dasherize, deconstantize, demodulize, downcase_first, foreign_key,
+    humanize, ordinal, ordinalize, parameterize, pluralize, singularize, tableize, titleize,
+    transliterate, underscore, upcase_first,
 };
 
 /// Inflection helpers ported from ActiveSupport.
@@ -50,6 +50,8 @@ pub trait Inflector {
     fn ordinalize(&self) -> String;
     /// Uppercase only the first character, leaving the rest unchanged.
     fn upcase_first(&self) -> String;
+    /// Lowercase only the first character, leaving the rest unchanged.
+    fn downcase_first(&self) -> String;
     /// Replace non-ASCII Latin characters with ASCII approximations.
     fn transliterate(&self, replacement: &str) -> String;
 }
@@ -102,6 +104,9 @@ impl Inflector for str {
     }
     fn upcase_first(&self) -> String {
         upcase_first(self)
+    }
+    fn downcase_first(&self) -> String {
+        downcase_first(self)
     }
     fn transliterate(&self, replacement: &str) -> String {
         transliterate(self, replacement)
