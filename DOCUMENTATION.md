@@ -172,6 +172,103 @@ use active_support::prelude::*;
 |---|---|---|---|---|---|---|
 | `is_in` | Cek keanggotaan di koleksi | Ergonomi | Developer | Saat validasi | Tipe yang impl ObjectExt | `collection.contains` |
 | `presence_cloned` | Clone jika present | Ergonomi | Developer | Saat fallback | Tipe Clone + Blank | Clone jika present |
+| `to_query` | Serialisasi JSON jadi query string URL | Meniru `Object#to_query` | Developer | Saat bangun URL | `serde_json::Value` | CGI-escape + sort key |
+| `to_query_with_namespace` | Query string dengan namespace | Meniru `Hash#to_query(ns)` | Developer | Saat bangun URL | `serde_json::Value` | Prefix `ns[key]` |
+
+---
+
+## 9. range_ext (RangeExt)
+
+| Fungsi | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `overlaps` / `overlap` | Cek dua rentang beririsan | Meniru `Range#overlap?` | Developer | Saat jadwal/rentang | `Range<T>`, `RangeInclusive<T>` | Bandingkan start/end |
+| `covers_range` | Cek rentang melingkupi rentang lain | Meniru `Range#cover?` | Developer | Saat validasi | `Range<T>`, `RangeInclusive<T>` | `outer.start <= inner.start && ...` |
+| `sole_item` | Ambil satu-satunya elemen rentang | Meniru `Range#sole` | Developer | Saat validasi | Rentang iterable | `Ok(x)` atau `SoleItemExpectedError` |
+| `to_fs` | Format rentang (`"db"` → `BETWEEN`) | Meniru `Range#to_fs` | Developer | Saat SQL/format | `Range<T>`, `RangeInclusive<T>` | Match format string |
+
+---
+
+## 10. pathname_ext (PathnameExt)
+
+| Fungsi | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `existence` | `Some(path)` jika file ada | Meniru `Pathname#existence` | Developer | Saat cek file | `Path`, `PathBuf` | `path.exists()` |
+
+---
+
+## 11. string_inquirer, environment_inquirer & array_inquirer
+
+| Tipe / Fungsi | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `StringInquirer` | Wrapper `String` dengan `is("...")` | Meniru `StringInquirer` | Developer | Saat cek env/mode | `str_ext::inquiry` | Bandingkan string |
+| `EnvironmentInquirer` | Wrapper env (`is_development`, `is_test`, `is_production`, `is_local`) | Meniru `EnvironmentInquirer` | Developer | Saat cek env | App config | Tolak `"local"` |
+| `ArrayInquirer<T>` | Wrapper `Vec<T>` dengan `any`, `any_of`, `is` | Meniru `ArrayInquirer` | Developer | Saat cek daftar | `array_ext::inquiry` | Cari match string |
+
+---
+
+## 12. number_helper
+
+| Fungsi | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `number_to_delimited` | Format angka dengan pemisah ribuan | Tampilan angka | Developer | Saat render UI | `f64` | Sisip delimiter tiap 3 digit |
+| `number_to_rounded` | Pembulatan presisi desimal | Tampilan angka | Developer | Saat render UI | `f64` | `format!("{:.prec$}")` |
+| `number_to_percentage` | Format persentase | Tampilan angka | Developer | Saat render UI | `f64` | Rounded + `%` |
+| `number_to_currency` | Format mata uang | Tampilan harga | Developer | Saat render UI | `f64` | Unit + delimited + frac |
+| `number_to_human_size` | Format byte (KB/MB/GB/...) | Tampilan ukuran | Developer | Saat ukuran file | `f64` | Basis 1024 |
+| `number_to_human` | Format Thousand/Million/Billion/... | Tampilan ringkas | Developer | Saat statistik | `f64` | Skala 10^3 |
+| `number_to_phone` | Format nomor telepon | Tampilan kontak | Developer | Saat render UI | `&str` | Country code + area + ext |
+
+---
+
+## 13. hash_with_indifferent_access & ordered_options
+
+| Tipe | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `HashWithIndifferentAccess<V>` | Map key `&str`/`String` seragam | Meniru HWIA Rails | Developer | Saat params/config | `HashMap<String, V>` | Terima `AsRef<str>` / `Into<String>` |
+| `OrderedOptions<V>` | Options terurut berdasar penyisipan | Meniru `OrderedOptions` | Developer | Saat konfigurasi | `Vec<String>` + `HashMap` | Simpan urutan kunci |
+
+---
+
+## 14. security_utils, parameter_filter, backtrace_cleaner & file_atomic
+
+| Tipe / Fungsi | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `fixed_length_secure_compare` | Banding constant-time panjang tetap | Cegah timing attack | Developer | Saat cek token | `security_utils` | Akumulasi XOR byte |
+| `secure_compare` | Banding constant-time panjang variabel | Cegah timing attack | Developer | Saat cek secret | `security_utils` | Cek len + fixed compare |
+| `ParameterFilter` | Sensor nilai kunci sensitif (`[FILTERED]`) | Keamanan log | Developer | Saat log params | `serde_json::Value` | Match substring / dot path |
+| `BacktraceCleaner` | Filter & silence baris backtrace | Rapikan error log | Developer | Saat debug | `backtrace_cleaner` | Jalankan filter lalu silencer |
+| `atomic_write` | Tulis file atomik via temp + rename | Cegah file korup | Developer | Saat simpan file | `file_atomic` | Create temp + `sync_all` + `rename` |
+
+---
+
+## 15. duration, cache, notifications, event_reporter, error_reporter, callbacks, tagged_logging, benchmark, lazy_load_hooks, file_update_checker, execution_context & deprecation
+
+| Tipe / Fungsi | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `ActiveDuration` | Durasi kalender + `iso8601` / `parse` | Meniru `ActiveSupport::Duration` | Developer | Saat olah durasi | `duration` | Simpan Y/M/W/D/H/M/S |
+| `CacheStore` / `MemoryStore` | Cache in-memory thread-safe + TTL | Meniru `Cache::MemoryStore` | Developer | Saat caching | `cache` | `Arc<Mutex<HashMap>>` + `Instant` |
+| `Notifications` | Pub/sub instrumentasi | Meniru `Notifications` | Developer | Saat tracing | `notifications` | Measure + kirim `Event` |
+| `EventReporter` | Pelapor event terstruktur | Meniru `EventReporter` | Developer | Saat observability | `event_reporter` | Context + `EventRecord` |
+| `ErrorReporter` | Pelapor error (`handle` / `record`) | Meniru `ErrorReporter` | Developer | Saat error handling | `error_reporter` | Severity + subscriber |
+| `CallbackChain<T>` | Hook `before` (haltable) & `after` | Meniru `Callbacks` | Developer | Saat lifecycle | `callbacks` | `before` forward, `after` reverse |
+| `TagStack` | Formatter prefix tag log | Meniru `TaggedLogging::TagStack` | Developer | Saat logging | `tagged_logging` | `[tag1] [tag2] msg` |
+| `benchmark` | `measure`, `realtime`, `realtime_ms` | Meniru `Benchmark` | Developer | Saat profiling | `benchmark` | `Instant::now()` |
+| `LazyLoadHooks<T>` | Registry hook `on_load` / `run_load_hooks` | Meniru `LazyLoadHooks` | Developer | Saat init modular | `lazy_load_hooks` | Simpan hook + base loaded |
+| `FileUpdateChecker` | Deteksi perubahan file/mtime | Meniru `FileUpdateChecker` | Developer | Saat reload config | `file_update_checker` | Banding count & max `mtime` |
+| `ExecutionContext` | Konteks scoped dengan `with_values` | Meniru `ExecutionContext` | Developer | Saat request context | `execution_context` | Pulihkan nilai lama |
+| `Deprecation` | Pelapor peringatan deprecation | Meniru `Deprecation` | Developer | Saat transisi API | `deprecation` | Handler + mode `silence` |
+
+---
+
+## 16. Tambahan inflections & core_ext
+
+- **`inflections`**: `ordinal`, `upcase_first`, `transliterate` (tersedia sebagai fungsi modul dan method trait `Inflector`).
+- **`str_ext`**: `exclude`, `truncate_bytes`, `inquiry`.
+- **`array_ext`**: `second_to_last`, `third_to_last`, `including`, `excluding`, `inquiry`, `wrap`, `extract`.
+- **`hash_ext`**: `with_defaults`, `compact_blank`, `transform_keys`, `transform_values`, `deep_merge_with`.
+- **`enumerable_ext`**: `index_with`, `pick`, `many_with`, `in_order_of`.
+- **`numeric_ext::IntegerExt`**: `is_multiple_of`, `ordinal`, `ordinalize`.
+- **`blank`**: implementasi `Blank` untuk `Path` dan `PathBuf`.
 
 ---
 

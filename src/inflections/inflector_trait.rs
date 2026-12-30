@@ -1,6 +1,7 @@
 use super::{
-    camelize, classify, dasherize, deconstantize, demodulize, foreign_key, humanize, ordinalize,
-    parameterize, pluralize, singularize, tableize, titleize, underscore,
+    camelize, classify, dasherize, deconstantize, demodulize, foreign_key, humanize, ordinal,
+    ordinalize, parameterize, pluralize, singularize, tableize, titleize, transliterate,
+    underscore, upcase_first,
 };
 
 /// Inflection helpers ported from ActiveSupport.
@@ -43,8 +44,14 @@ pub trait Inflector {
     fn humanize(&self) -> String;
     /// Build a foreign key name.
     fn foreign_key(&self, separate: bool) -> String;
+    /// Return the ordinal suffix (`"st"`, `"nd"`, `"rd"`, `"th"`) for a number string.
+    fn ordinal(&self) -> &'static str;
     /// Add an ordinal suffix to a number string.
     fn ordinalize(&self) -> String;
+    /// Uppercase only the first character, leaving the rest unchanged.
+    fn upcase_first(&self) -> String;
+    /// Replace non-ASCII Latin characters with ASCII approximations.
+    fn transliterate(&self, replacement: &str) -> String;
 }
 
 impl Inflector for str {
@@ -87,7 +94,16 @@ impl Inflector for str {
     fn foreign_key(&self, separate: bool) -> String {
         foreign_key(self, separate)
     }
+    fn ordinal(&self) -> &'static str {
+        ordinal(self)
+    }
     fn ordinalize(&self) -> String {
         ordinalize(self)
+    }
+    fn upcase_first(&self) -> String {
+        upcase_first(self)
+    }
+    fn transliterate(&self, replacement: &str) -> String {
+        transliterate(self, replacement)
     }
 }

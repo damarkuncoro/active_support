@@ -106,3 +106,22 @@ fn rails_inflections_examples() {
     assert_eq!("superman".pluralize(), "supermen");
     assert_eq!("salesperson".pluralize(), "salespeople");
 }
+
+#[test]
+fn inflections_extra_helpers() {
+    assert_eq!("1".ordinal(), "st");
+    assert_eq!("2".ordinal(), "nd");
+    assert_eq!("3".ordinal(), "rd");
+    assert_eq!("11".ordinal(), "th");
+    assert_eq!("-1001".ordinal(), "st");
+    assert_eq!("abc".ordinal(), "");
+
+    assert_eq!("what a lovely day".upcase_first(), "What a lovely day");
+    assert_eq!("W".upcase_first(), "W");
+    assert_eq!("".upcase_first(), "");
+
+    assert_eq!("Ærøskøbing".transliterate("?"), "AEroskobing");
+    assert_eq!("café résumé naïve".transliterate("?"), "cafe resume naive");
+    assert_eq!("Straße".transliterate("?"), "Strasse");
+    assert_eq!("hello 中".transliterate("?"), "hello ?");
+}
