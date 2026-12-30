@@ -50,14 +50,9 @@ jobs:
       - name: Install cargo-fuzz
         run: cargo install cargo-fuzz
 
-      - name: Run ISO8601 fuzz target
-        run: cargo +nightly fuzz run iso8601 -- -max_total_time=30
-
-      - name: Run number helper fuzz target
-        run: cargo +nightly fuzz run number_helpers -- -max_total_time=30
-
-      - name: Run message verifier fuzz target
-        run: cargo +nightly fuzz run message_verifier -- -max_total_time=30
-
-      - name: Run message encryptor fuzz target
-        run: cargo +nightly fuzz run message_encryptor -- -max_total_time=30
+      - name: Run all fuzz targets
+        run: |
+          set -e
+          for target in $(cargo +nightly fuzz list); do
+            cargo +nightly fuzz run "$target" -- -max_total_time=30
+          done
