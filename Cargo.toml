@@ -1,0 +1,14 @@
+[package]
+name = "active_support"
+version = "0.1.0"
+edition = "2024"
+description = "A Rust port of Ruby on Rails ActiveSupport core extensions"
+license = "MIT"
+rust-version = "1.85"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+chrono = { version = "0.4", features = ["serde"] }
