@@ -50,6 +50,18 @@ pub mod number_helper;
 pub mod hash_with_indifferent_access;
 /// Insertion-ordered options container (`OrderedOptions`).
 pub mod ordered_options;
+/// Sensitive parameter filtering (`ParameterFilter`).
+pub mod parameter_filter;
+/// Backtrace filtering and silencing (`BacktraceCleaner`).
+pub mod backtrace_cleaner;
+/// Thread-safe instrumentation pub/sub (`Notifications`).
+pub mod notifications;
+/// Cache store trait and in-memory store (`CacheStore`, `MemoryStore`).
+pub mod cache;
+/// Structured calendar duration with ISO 8601 serialization (`ActiveDuration`).
+pub mod duration;
+/// Atomic file write helper (`atomic_write`).
+pub mod file_atomic;
 
 /// `blank?`/`present?`/`presence` traits.
 pub use blank::{Blank, Present};
@@ -79,6 +91,13 @@ pub use array_inquirer::ArrayInquirer;
 /// Indifferent-access hash and ordered options.
 pub use hash_with_indifferent_access::HashWithIndifferentAccess;
 pub use ordered_options::OrderedOptions;
+/// Parameter filter, backtrace cleaner, notifications, cache, and duration.
+pub use parameter_filter::ParameterFilter;
+pub use backtrace_cleaner::BacktraceCleaner;
+pub use notifications::{Event, Notifications, SubscriptionId};
+pub use cache::{CacheStore, MemoryStore};
+pub use duration::ActiveDuration;
+pub use file_atomic::atomic_write;
 /// Inflection trait.
 pub use inflections::Inflector;
 
