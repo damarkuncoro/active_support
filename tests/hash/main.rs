@@ -1,7 +1,7 @@
-use active_support::prelude::*;
 use active_support::hash_ext::HashOptionExt;
-use std::collections::HashMap;
+use active_support::prelude::*;
 use serde_json::json;
+use std::collections::HashMap;
 
 #[test]
 fn hash_validation() {
@@ -22,7 +22,10 @@ fn hash_validation() {
     let ex = h.except(&["a".to_string()]);
     assert_eq!(ex.len(), 1);
     assert!(ex.get("a").is_none());
-    assert!(h.assert_valid_keys(&["a".to_string(), "b".to_string()]).is_ok());
+    assert!(
+        h.assert_valid_keys(&["a".to_string(), "b".to_string()])
+            .is_ok()
+    );
     assert!(h.assert_valid_keys(&["a".to_string()]).is_err());
     let strk = h.stringify_keys();
     assert_eq!(strk.get("a"), Some(&1));
@@ -42,10 +45,15 @@ fn hash_validation() {
     assert_eq!(m["a"]["b"], 1);
     assert_eq!(m["a"]["d"], 3);
     assert_eq!(m["c"], 4);
-    let t = active_support::hash_ext::deep_transform_keys(&json!({"a_b": 1}), &|k| k.replace('_', "-"));
+    let t =
+        active_support::hash_ext::deep_transform_keys(&json!({"a_b": 1}), &|k| k.replace('_', "-"));
     assert_eq!(t["a-b"], 1);
     let v = active_support::hash_ext::deep_transform_values(&json!({"a": 2}), &|x| {
-        if let Some(n) = x.as_i64() { json!(n * 2) } else { x.clone() }
+        if let Some(n) = x.as_i64() {
+            json!(n * 2)
+        } else {
+            x.clone()
+        }
     });
     assert_eq!(v["a"], 4);
 }

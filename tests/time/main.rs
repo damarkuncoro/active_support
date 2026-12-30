@@ -21,8 +21,14 @@ fn time_validation() {
     assert_eq!(t.end_of_year().month(), 12);
     assert_eq!(t.end_of_year().day(), 31);
     assert_eq!(t.monday().weekday(), chrono::Weekday::Mon);
-    assert_eq!(t.next_day(1).date_naive(), t.date_naive().succ_opt().unwrap());
-    assert_eq!(t.prev_day(1).date_naive(), t.date_naive().pred_opt().unwrap());
+    assert_eq!(
+        t.next_day(1).date_naive(),
+        t.date_naive().succ_opt().unwrap()
+    );
+    assert_eq!(
+        t.prev_day(1).date_naive(),
+        t.date_naive().pred_opt().unwrap()
+    );
     assert!(t.next_week(1) > t);
     assert!(t.prev_week(1) < t);
     assert!(t.next_month(1).month() == if t.month() == 12 { 1 } else { t.month() + 1 });
@@ -51,23 +57,64 @@ fn time_validation() {
     assert!(!t.to_fs("long").is_empty());
     assert!(!t.to_fs("short").is_empty());
     assert!(!t.to_fs("unknown").is_empty());
-    assert!(t.to_fs("long_ordinal").contains("th") || t.to_fs("long_ordinal").contains("st") || t.to_fs("long_ordinal").contains("nd") || t.to_fs("long_ordinal").contains("rd"));
+    assert!(
+        t.to_fs("long_ordinal").contains("th")
+            || t.to_fs("long_ordinal").contains("st")
+            || t.to_fs("long_ordinal").contains("nd")
+            || t.to_fs("long_ordinal").contains("rd")
+    );
     assert!(!t.to_fs("long_ordinal").contains("%{d}"));
     let d = NaiveDate::from_ymd_opt(2024, 2, 29).unwrap();
-    assert_eq!(d.end_of_month(), NaiveDate::from_ymd_opt(2024, 2, 29).unwrap());
-    assert_eq!(d.beginning_of_month(), NaiveDate::from_ymd_opt(2024, 2, 1).unwrap());
-    assert_eq!(d.beginning_of_year(), NaiveDate::from_ymd_opt(2024, 1, 1).unwrap());
-    assert_eq!(d.end_of_year(), NaiveDate::from_ymd_opt(2024, 12, 31).unwrap());
-    assert_eq!(d.next_month(1), NaiveDate::from_ymd_opt(2024, 3, 29).unwrap());
-    assert_eq!(d.prev_month(1), NaiveDate::from_ymd_opt(2024, 1, 29).unwrap());
-    assert_eq!(d.next_year(1), NaiveDate::from_ymd_opt(2025, 2, 28).unwrap());
-    assert_eq!(d.prev_year(1), NaiveDate::from_ymd_opt(2023, 2, 28).unwrap());
+    assert_eq!(
+        d.end_of_month(),
+        NaiveDate::from_ymd_opt(2024, 2, 29).unwrap()
+    );
+    assert_eq!(
+        d.beginning_of_month(),
+        NaiveDate::from_ymd_opt(2024, 2, 1).unwrap()
+    );
+    assert_eq!(
+        d.beginning_of_year(),
+        NaiveDate::from_ymd_opt(2024, 1, 1).unwrap()
+    );
+    assert_eq!(
+        d.end_of_year(),
+        NaiveDate::from_ymd_opt(2024, 12, 31).unwrap()
+    );
+    assert_eq!(
+        d.next_month(1),
+        NaiveDate::from_ymd_opt(2024, 3, 29).unwrap()
+    );
+    assert_eq!(
+        d.prev_month(1),
+        NaiveDate::from_ymd_opt(2024, 1, 29).unwrap()
+    );
+    assert_eq!(
+        d.next_year(1),
+        NaiveDate::from_ymd_opt(2025, 2, 28).unwrap()
+    );
+    assert_eq!(
+        d.prev_year(1),
+        NaiveDate::from_ymd_opt(2023, 2, 28).unwrap()
+    );
     assert_eq!(d.next_day(1), NaiveDate::from_ymd_opt(2024, 3, 1).unwrap());
     assert_eq!(d.prev_day(1), NaiveDate::from_ymd_opt(2024, 2, 28).unwrap());
     assert_eq!(d.monday(), NaiveDate::from_ymd_opt(2024, 2, 26).unwrap());
     assert_eq!(d.sunday(), NaiveDate::from_ymd_opt(2024, 3, 3).unwrap());
-    assert_eq!(d.beginning_of_week(), NaiveDate::from_ymd_opt(2024, 2, 26).unwrap());
-    assert_eq!(d.end_of_week(), NaiveDate::from_ymd_opt(2024, 3, 3).unwrap());
-    assert_eq!(d.beginning_of_quarter(), NaiveDate::from_ymd_opt(2024, 1, 1).unwrap());
-    assert_eq!(d.end_of_quarter(), NaiveDate::from_ymd_opt(2024, 3, 31).unwrap());
+    assert_eq!(
+        d.beginning_of_week(),
+        NaiveDate::from_ymd_opt(2024, 2, 26).unwrap()
+    );
+    assert_eq!(
+        d.end_of_week(),
+        NaiveDate::from_ymd_opt(2024, 3, 3).unwrap()
+    );
+    assert_eq!(
+        d.beginning_of_quarter(),
+        NaiveDate::from_ymd_opt(2024, 1, 1).unwrap()
+    );
+    assert_eq!(
+        d.end_of_quarter(),
+        NaiveDate::from_ymd_opt(2024, 3, 31).unwrap()
+    );
 }

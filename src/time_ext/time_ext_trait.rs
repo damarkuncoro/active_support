@@ -61,7 +61,15 @@ pub trait TimeExt: Sized {
     /// All year.
     fn all_year(&self) -> (Self, Self);
     /// Advance.
-    fn advance(&self, days: i64, months: i32, years: i32, hours: i64, minutes: i64, seconds: i64) -> Self;
+    fn advance(
+        &self,
+        days: i64,
+        months: i32,
+        years: i32,
+        hours: i64,
+        minutes: i64,
+        seconds: i64,
+    ) -> Self;
     /// To fs.
     fn to_fs(&self, format: &str) -> String;
 }

@@ -16,7 +16,10 @@ fn utilities_validation() {
 
     assert!("hello".exclude("ol"));
     assert!(!"hello".exclude("lo"));
-    assert_eq!("hello world".truncate_bytes(8, "..."), Ok("hello...".to_string()));
+    assert_eq!(
+        "hello world".truncate_bytes(8, "..."),
+        Ok("hello...".to_string())
+    );
     assert_eq!("ééé".truncate_bytes(5, "…"), Ok("é…".to_string()));
     assert!("ééé".truncate_bytes(2, "...").is_err());
 
@@ -34,7 +37,10 @@ fn utilities_validation() {
     assert_eq!(nums.third_to_last(), Some(&2));
     assert_eq!(nums.including(&[5, 6]), vec![1, 2, 3, 4, 5, 6]);
     assert_eq!(nums.excluding(&[2, 4]), vec![1, 3]);
-    assert_eq!(active_support::array_ext::wrap(None::<i32>), Vec::<i32>::new());
+    assert_eq!(
+        active_support::array_ext::wrap(None::<i32>),
+        Vec::<i32>::new()
+    );
     assert_eq!(active_support::array_ext::wrap(Some(7)), vec![7]);
     let mut mixed = vec![1, 2, 3, 4, 5];
     let odds = active_support::array_ext::extract(&mut mixed, |x| x % 2 == 1);
@@ -97,7 +103,11 @@ fn utilities_validation() {
     assert!(!Path::new(" ").is_blank());
     assert!(PathBuf::from("").is_blank());
     assert!(Path::new("Cargo.toml").existence().is_some());
-    assert!(Path::new("__nonexistent_file_12345__").existence().is_none());
+    assert!(
+        Path::new("__nonexistent_file_12345__")
+            .existence()
+            .is_none()
+    );
 
     // HashWithIndifferentAccess
     let mut hwia = HashWithIndifferentAccess::new();

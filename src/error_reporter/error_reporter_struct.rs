@@ -101,7 +101,11 @@ impl ErrorReporter {
         };
         let callbacks: Vec<SubscriberFn> = {
             let inner = self.inner.lock().expect("error reporter lock poisoned");
-            inner.subscribers.iter().map(|s| Arc::clone(&s.callback)).collect()
+            inner
+                .subscribers
+                .iter()
+                .map(|s| Arc::clone(&s.callback))
+                .collect()
         };
         for cb in callbacks {
             cb(&report);

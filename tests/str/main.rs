@@ -24,8 +24,11 @@ fn str_inflections_validation() {
     assert_eq!("foo  bar".squish(), "foo bar");
     assert_eq!("hello world".truncate(8), "hello...");
     assert_eq!("hello world".truncate_with_omission(8, "~"), "hello w~");
-    assert_eq!("one two three".truncate_words(2), "one two ...");
-    assert_eq!("one two three".truncate_words_with_omission(2, "~"), "one two ~");
+    assert_eq!("one two three".truncate_words(2), "one two...");
+    assert_eq!(
+        "one two three".truncate_words_with_omission(2, "~"),
+        "one two~"
+    );
     assert_eq!("aabbcc".remove("bb"), "aacc");
     assert_eq!("hi".indent(1), "  hi");
     assert_eq!("hi".indent_with(2, ">"), ">>hi");

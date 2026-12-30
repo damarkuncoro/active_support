@@ -13,10 +13,7 @@ fn to_query_validation() {
     let q = to_query(&json!({ "name": "David", "nationality": "Danish" }));
     assert_eq!(q, "name=David&nationality=Danish");
 
-    let ns = to_query_with_namespace(
-        &json!({ "name": "Alice Smith", "empty": {} }),
-        Some("user"),
-    );
+    let ns = to_query_with_namespace(&json!({ "name": "Alice Smith", "empty": {} }), Some("user"));
     assert_eq!(ns, "user%5Bname%5D=Alice+Smith");
 
     let arr = to_query(&json!({ "hobbies": ["Rails", "coding"] }));

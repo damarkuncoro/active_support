@@ -28,7 +28,10 @@ pub fn number_to_phone(
         if area_code && !area.is_empty() {
             out.push_str(&format!("({}) {}{}{}", area, mid3, delimiter, last4));
         } else if !area.is_empty() {
-            out.push_str(&format!("{}{}{}{}{}", area, delimiter, mid3, delimiter, last4));
+            out.push_str(&format!(
+                "{}{}{}{}{}",
+                area, delimiter, mid3, delimiter, last4
+            ));
         } else {
             out.push_str(&format!("{}{}{}", mid3, delimiter, last4));
         }

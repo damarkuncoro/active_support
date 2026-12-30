@@ -13,9 +13,7 @@ where
             }
             Value::Object(out)
         }
-        Value::Array(arr) => {
-            Value::Array(arr.iter().map(|x| deep_transform_keys(x, f)).collect())
-        }
+        Value::Array(arr) => Value::Array(arr.iter().map(|x| deep_transform_keys(x, f)).collect()),
         _ => v.clone(),
     }
 }

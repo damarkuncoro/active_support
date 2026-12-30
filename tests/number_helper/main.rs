@@ -27,3 +27,14 @@ fn number_helper_validation() {
         "+1-(123) 555-1234 x 135"
     );
 }
+
+#[test]
+fn number_helper_nan_inf() {
+    assert_eq!(number_to_delimited(f64::NAN, ",", "."), "NaN");
+    assert_eq!(number_to_delimited(f64::INFINITY, ",", "."), "inf");
+    assert_eq!(number_to_rounded(f64::NAN, 2), "NaN");
+    assert_eq!(number_to_percentage(f64::INFINITY, 1), "inf%");
+    assert_eq!(number_to_currency(f64::NAN, "$", 2, ",", "."), "$NaN");
+    assert_eq!(number_to_human_size(f64::INFINITY, 2), "inf");
+    assert_eq!(number_to_human(f64::NEG_INFINITY, 2), "-inf");
+}

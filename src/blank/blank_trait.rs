@@ -10,11 +10,7 @@ pub trait Blank {
 
     /// Returns `Some(self)` if present, otherwise `None`.
     fn presence(&self) -> Option<&Self> {
-        if self.is_present() {
-            Some(self)
-        } else {
-            None
-        }
+        if self.is_present() { Some(self) } else { None }
     }
 }
 

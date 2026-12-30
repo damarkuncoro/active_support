@@ -61,11 +61,15 @@ impl<T: Clone> LazyLoadHooks<T> {
                     has_run = true;
                 }
             }
-            inner.hooks.entry(name.to_string()).or_default().push(HookEntry {
-                callback: Arc::clone(&cb),
-                run_once,
-                has_run,
-            });
+            inner
+                .hooks
+                .entry(name.to_string())
+                .or_default()
+                .push(HookEntry {
+                    callback: Arc::clone(&cb),
+                    run_once,
+                    has_run,
+                });
         }
 
         for base in &to_run {

@@ -31,31 +31,52 @@ pub struct ActiveDuration {
 impl ActiveDuration {
     /// Construct a duration of `n` seconds.
     pub fn seconds(n: i64) -> Self {
-        Self { seconds: n, ..Self::default() }
+        Self {
+            seconds: n,
+            ..Self::default()
+        }
     }
     /// Construct a duration of `n` minutes.
     pub fn minutes(n: i64) -> Self {
-        Self { minutes: n, ..Self::default() }
+        Self {
+            minutes: n,
+            ..Self::default()
+        }
     }
     /// Construct a duration of `n` hours.
     pub fn hours(n: i64) -> Self {
-        Self { hours: n, ..Self::default() }
+        Self {
+            hours: n,
+            ..Self::default()
+        }
     }
     /// Construct a duration of `n` days.
     pub fn days(n: i64) -> Self {
-        Self { days: n, ..Self::default() }
+        Self {
+            days: n,
+            ..Self::default()
+        }
     }
     /// Construct a duration of `n` weeks.
     pub fn weeks(n: i64) -> Self {
-        Self { weeks: n, ..Self::default() }
+        Self {
+            weeks: n,
+            ..Self::default()
+        }
     }
     /// Construct a duration of `n` months.
     pub fn months(n: i64) -> Self {
-        Self { months: n, ..Self::default() }
+        Self {
+            months: n,
+            ..Self::default()
+        }
     }
     /// Construct a duration of `n` years.
     pub fn years(n: i64) -> Self {
-        Self { years: n, ..Self::default() }
+        Self {
+            years: n,
+            ..Self::default()
+        }
     }
 
     /// Parse an ISO 8601 duration string into an `ActiveDuration`.

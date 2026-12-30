@@ -68,7 +68,13 @@ fn error_reporter_validation() {
     drop(reports);
 
     assert!(reporter.unsubscribe(sub));
-    reporter.report("ignored", false, ErrorSeverity::Info, json!({}), DEFAULT_SOURCE);
+    reporter.report(
+        "ignored",
+        false,
+        ErrorSeverity::Info,
+        json!({}),
+        DEFAULT_SOURCE,
+    );
     assert_eq!(captured.lock().unwrap().len(), 2);
 }
 

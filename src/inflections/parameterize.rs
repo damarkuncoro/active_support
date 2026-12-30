@@ -1,4 +1,3 @@
-
 /// Parameterize a string.
 pub fn parameterize(s: &str, separator: &str) -> String {
     let mut out = String::new();
@@ -15,4 +14,3 @@ pub fn parameterize(s: &str, separator: &str) -> String {
     out.trim_matches(|c: char| !c.is_alphanumeric()).to_string()
     // trim trailing separator
 }
-

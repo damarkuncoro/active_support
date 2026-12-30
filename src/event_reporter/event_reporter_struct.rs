@@ -92,7 +92,11 @@ impl EventReporter {
             let inner = self.inner.lock().expect("event reporter lock poisoned");
             (
                 inner.context.clone(),
-                inner.subscribers.iter().map(|s| Arc::clone(&s.callback)).collect(),
+                inner
+                    .subscribers
+                    .iter()
+                    .map(|s| Arc::clone(&s.callback))
+                    .collect(),
             )
         };
 

@@ -1,8 +1,8 @@
-use std::collections::HashMap;
 use crate::enumerable_ext::{
     exclude, group_by, in_order_of, index_by, index_with, many_with, maximum, minimum, pick, pluck,
     sum, tally,
 };
+use std::collections::HashMap;
 
 /// Enumerable core extensions from ActiveSupport.
 pub trait EnumerableExt<T> {

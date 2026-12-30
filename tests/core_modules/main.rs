@@ -47,14 +47,20 @@ fn backtrace_cleaner_validation() {
     ];
     assert_eq!(
         bc.clean(&raw),
-        vec!["src/main.rs:10".to_string(), "src/handler.rs:42".to_string()]
+        vec![
+            "src/main.rs:10".to_string(),
+            "src/handler.rs:42".to_string()
+        ]
     );
     assert_eq!(bc.noise(&raw), vec!["vendor/dep/lib.rs:5".to_string()]);
 
     bc.remove_silencers();
     assert_eq!(bc.clean(&raw).len(), 3);
     bc.remove_filters();
-    assert_eq!(bc.clean_frame("/app/src/main.rs:10"), Some("/app/src/main.rs:10".to_string()));
+    assert_eq!(
+        bc.clean_frame("/app/src/main.rs:10"),
+        Some("/app/src/main.rs:10".to_string())
+    );
 }
 
 #[test]
@@ -155,4 +161,11 @@ fn duration_and_file_atomic_validation() {
     atomic_write(&path, b"updated").unwrap();
     assert_eq!(std::fs::read(&path).unwrap(), b"updated");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn atomic_write_failure_path() {
+    let dir = std::env::temp_dir().join(format!("as_atomic_fail_{}", std::process::id()));
+    let path = dir.join("sample.txt");
+    assert!(atomic_write(&path, b"x").is_err());
 }

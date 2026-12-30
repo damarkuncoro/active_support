@@ -6,5 +6,7 @@ where
     K: ToString,
     V: Clone,
 {
-    map.iter().map(|(k, v)| (k.to_string(), v.clone())).collect()
+    map.iter()
+        .map(|(k, v)| (k.to_string(), v.clone()))
+        .collect()
 }

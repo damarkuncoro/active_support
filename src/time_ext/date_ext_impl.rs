@@ -1,6 +1,6 @@
-use chrono::{Duration, NaiveDate};
 use super::date_ext_trait::DateExt;
 use super::date_ops;
+use chrono::{Duration, NaiveDate};
 
 impl DateExt for NaiveDate {
     fn beginning_of_month(&self) -> Self {

@@ -1,9 +1,9 @@
-use std::collections::HashMap;
 use crate::blank::Blank;
 use crate::hash_ext::{
     assert_valid_keys, compact_blank, except, merge, reverse_merge, slice, stringify_keys,
     transform_keys, transform_values,
 };
+use std::collections::HashMap;
 
 /// Hash core extensions from ActiveSupport.
 pub trait HashExt<K, V> {

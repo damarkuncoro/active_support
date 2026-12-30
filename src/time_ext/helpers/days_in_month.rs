@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use super::next_month_start;
+use chrono::NaiveDate;
 
 /// Return the number of days in `(year, month)`.
 pub(crate) fn days_in_month(year: i32, month: u32) -> u32 {

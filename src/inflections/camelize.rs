@@ -3,7 +3,7 @@ use crate::internal::capitalize;
 /// Camelize a string, controlling whether the first character is uppercase.
 pub fn camelize(s: &str, first_upper: bool) -> String {
     let mut out = String::new();
-    for (i, part) in s.split(|c: char| c == '_' || c == '-' || c == ' ').enumerate() {
+    for (i, part) in s.split(['_', '-', ' ']).enumerate() {
         if part.is_empty() {
             continue;
         }

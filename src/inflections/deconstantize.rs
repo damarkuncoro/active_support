@@ -1,4 +1,3 @@
-
 /// Deconstantize a string.
 pub fn deconstantize(s: &str) -> String {
     match s.rfind("::") {
@@ -6,4 +5,3 @@ pub fn deconstantize(s: &str) -> String {
         None => String::new(),
     }
 }
-

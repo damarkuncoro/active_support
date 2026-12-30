@@ -1,4 +1,3 @@
-
 /// Ordinalize a number string.
 pub fn ordinalize(s: &str) -> String {
     // expects numeric string
@@ -19,4 +18,3 @@ pub fn ordinalize(s: &str) -> String {
     };
     format!("{}{}", n, suffix)
 }
-

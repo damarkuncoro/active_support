@@ -1,5 +1,5 @@
-use crate::internal::capitalize;
 use super::underscore;
+use crate::internal::capitalize;
 
 /// Titleize a string by capitalizing each underscored word and joining with spaces.
 pub fn titleize(s: &str) -> String {

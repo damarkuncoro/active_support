@@ -1,5 +1,5 @@
-use chrono::{Datelike, Duration, NaiveDate};
 use super::super::helpers::next_month_start;
+use chrono::{Datelike, Duration, NaiveDate};
 
 /// Return the last day of `date`'s quarter.
 pub(crate) fn end_of_quarter(date: NaiveDate) -> NaiveDate {

@@ -1,9 +1,12 @@
+type Filter = Box<dyn Fn(&str) -> String + Send + Sync>;
+type Silencer = Box<dyn Fn(&str) -> bool + Send + Sync>;
+
 /// Cleans backtrace lines by applying filters (transforming lines) and
 /// silencers (removing noisy lines), mirroring `ActiveSupport::BacktraceCleaner`.
 #[derive(Default)]
 pub struct BacktraceCleaner {
-    filters: Vec<Box<dyn Fn(&str) -> String + Send + Sync>>,
-    silencers: Vec<Box<dyn Fn(&str) -> bool + Send + Sync>>,
+    filters: Vec<Filter>,
+    silencers: Vec<Silencer>,
 }
 
 impl BacktraceCleaner {

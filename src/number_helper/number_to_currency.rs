@@ -10,6 +10,9 @@ pub fn number_to_currency(
     delimiter: &str,
     separator: &str,
 ) -> String {
+    if !number.is_finite() {
+        return format!("{}{}", unit, number);
+    }
     let negative = number.is_sign_negative() && number != 0.0;
     let abs_str = format!("{:.prec$}", number.abs(), prec = precision);
     let (int_part, frac_part) = match abs_str.split_once('.') {

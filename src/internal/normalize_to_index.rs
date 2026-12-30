@@ -7,9 +7,5 @@ pub(crate) fn normalize_to_index(len: usize, index: isize) -> Option<usize> {
     } else {
         index.min(len - 1)
     };
-    if i < 0 {
-        None
-    } else {
-        Some(i as usize)
-    }
+    if i < 0 { None } else { Some(i as usize) }
 }

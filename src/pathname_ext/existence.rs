@@ -4,9 +4,5 @@ use std::path::Path;
 ///
 /// Mirrors `Pathname#existence` from ActiveSupport.
 pub fn existence(path: &Path) -> Option<&Path> {
-    if path.exists() {
-        Some(path)
-    } else {
-        None
-    }
+    if path.exists() { Some(path) } else { None }
 }

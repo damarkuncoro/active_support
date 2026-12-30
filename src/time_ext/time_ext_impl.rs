@@ -1,7 +1,7 @@
-use chrono::{DateTime, Datelike, Duration, Months, Timelike, Utc};
 use super::helpers::{end_of_day, start_of_day};
 use super::time_ops;
 use super::{DateExt, TimeExt};
+use chrono::{DateTime, Datelike, Duration, Months, Timelike, Utc};
 
 impl TimeExt for DateTime<Utc> {
     fn beginning_of_day(&self) -> Self {

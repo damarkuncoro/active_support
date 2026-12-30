@@ -78,6 +78,8 @@ impl ParameterFilter {
         };
 
         let matched_simple = self.simple_patterns.iter().any(|p| key_lower.contains(p));
+        // Deep patterns are matched against the full dotted key path. Rails
+        // applies the pattern anywhere in that path, so use substring matching.
         let matched_deep = self.deep_patterns.iter().any(|p| full_key.contains(p));
 
         if matched_simple || matched_deep {

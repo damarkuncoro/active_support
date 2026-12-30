@@ -1,5 +1,5 @@
-use chrono::{DateTime, Utc};
 use super::{DurationExt, TimeDurationExt};
+use chrono::{DateTime, Utc};
 
 /// Relative time helpers built on top of `TimeDurationExt`.
 pub trait RelativeTimeExt: TimeDurationExt {

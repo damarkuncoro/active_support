@@ -18,7 +18,11 @@ pub fn pluralize(word: &str) -> String {
     let l = lower.as_str();
 
     if l.ends_with("us") && (l.starts_with("octop") || l.starts_with("vir")) {
-        let stem = if l.starts_with("octop") { "octop" } else { "vir" };
+        let stem = if l.starts_with("octop") {
+            "octop"
+        } else {
+            "vir"
+        };
         return match_case(word, &format!("{}i", stem));
     }
     if l.ends_with('i') && (l.starts_with("octop") || l.starts_with("vir")) {

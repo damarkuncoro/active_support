@@ -1,9 +1,9 @@
-use crate::array_inquirer::ArrayInquirer;
-use crate::blank::Blank;
 use crate::array_ext::{
     compact_blank, fifth, forty_two, fourth, from, in_groups, in_groups_of, including, inquiry,
     many, second, second_to_last, sole, split, third, third_to_last, to, to_sentence, without,
 };
+use crate::array_inquirer::ArrayInquirer;
+use crate::blank::Blank;
 
 /// Array core extensions from ActiveSupport.
 pub trait ArrayExt<T> {

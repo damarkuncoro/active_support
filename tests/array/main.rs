@@ -18,7 +18,10 @@ fn array_validation() {
     assert_eq!(active_support::ArrayExt::without(s, &[2]), vec![1, 3, 4]);
     let blank_arr: Vec<String> = vec!["".to_string(), "x".to_string()];
     assert_eq!(blank_arr.compact_blank(), vec!["x".to_string()]);
-    assert_eq!(active_support::ArrayExt::split(s, &2), vec![vec![1], vec![3, 4]]);
+    assert_eq!(
+        active_support::ArrayExt::split(s, &2),
+        vec![vec![1], vec![3, 4]]
+    );
     assert_eq!(s.in_groups(2), vec![vec![1, 2], vec![3, 4]]);
     let g = s.in_groups_of(2);
     assert_eq!(g.len(), 2);

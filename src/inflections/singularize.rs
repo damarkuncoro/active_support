@@ -69,7 +69,10 @@ pub fn singularize(word: &str) -> String {
             return match_case(word, stem);
         }
     }
-    if let Some(&(_, sing)) = SUFFIX_TO_SINGULAR.iter().find(|&&(sfx, _)| l.ends_with(sfx)) {
+    if let Some(&(_, sing)) = SUFFIX_TO_SINGULAR
+        .iter()
+        .find(|&&(sfx, _)| l.ends_with(sfx))
+    {
         return match_case(word, sing);
     }
     if let Some(stem) = l.strip_suffix("oes") {

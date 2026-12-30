@@ -2,6 +2,9 @@
 ///
 /// Mirrors `ActiveSupport::NumberHelper#number_to_delimited`.
 pub fn number_to_delimited(number: f64, delimiter: &str, separator: &str) -> String {
+    if !number.is_finite() {
+        return number.to_string();
+    }
     let formatted = format!("{}", number);
     let (negative, rest) = match formatted.strip_prefix('-') {
         Some(s) => (true, s),

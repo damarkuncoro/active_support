@@ -1,5 +1,5 @@
-use chrono::{DateTime, Datelike, Utc};
 use crate::inflections::ordinalize;
+use chrono::{DateTime, Datelike, Utc};
 
 /// Data-driven named strftime formats matching ActiveSupport `to_fs`.
 const TIME_FORMATS: &[(&str, &str)] = &[

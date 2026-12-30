@@ -2,6 +2,9 @@
 ///
 /// Mirrors `String#truncate_bytes` from ActiveSupport.
 /// Returns `Err` if `omission.len() > max_bytes` and `s.len() > max_bytes`.
+///
+/// Note: this operates on bytes/chars, not grapheme clusters, and returns an
+/// error instead of raising when the omission is too large.
 pub fn truncate_bytes(s: &str, max_bytes: usize, omission: &str) -> Result<String, String> {
     if s.len() <= max_bytes {
         return Ok(s.to_string());

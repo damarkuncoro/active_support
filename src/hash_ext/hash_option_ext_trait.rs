@@ -1,5 +1,5 @@
-use std::collections::HashMap;
 use crate::hash_ext::compact;
+use std::collections::HashMap;
 
 /// Compact helpers for Option-valued hashes.
 pub trait HashOptionExt<V> {

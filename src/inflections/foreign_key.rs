@@ -1,4 +1,3 @@
-
 /// Build a foreign key.
 pub fn foreign_key(s: &str, separate: bool) -> String {
     let base = super::underscore(&super::demodulize(s));
@@ -8,4 +7,3 @@ pub fn foreign_key(s: &str, separate: bool) -> String {
         format!("{}id", base)
     }
 }
-
