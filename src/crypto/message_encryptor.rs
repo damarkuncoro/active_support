@@ -1,4 +1,4 @@
-use crate::message_common::MessageError;
+use super::message_common::MessageError;
 use aes_gcm::aead::{Aead, KeyInit};
 use aes_gcm::{Aes256Gcm, Nonce};
 use base64::Engine;

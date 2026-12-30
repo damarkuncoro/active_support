@@ -58,14 +58,13 @@ pub mod hash_with_indifferent_access;
 pub mod inflections;
 /// Lazy load hook registry (`LazyLoadHooks`).
 pub mod lazy_load_hooks;
+/// Cryptography helpers (feature `crypto`).
 #[cfg(feature = "crypto")]
-mod message_common;
+pub mod crypto;
 #[cfg(feature = "crypto")]
-/// Message encryption helper (`MessageEncryptor`).
-pub mod message_encryptor;
+pub use crypto::message_encryptor;
 #[cfg(feature = "crypto")]
-/// Message signing helper (`MessageVerifier`).
-pub mod message_verifier;
+pub use crypto::message_verifier;
 /// Thread-safe instrumentation pub/sub (`Notifications`).
 pub mod notifications;
 /// Number formatting helpers (`NumberHelper`).
@@ -123,11 +122,11 @@ pub use hash_with_indifferent_access::HashWithIndifferentAccess;
 pub use inflections::Inflector;
 pub use lazy_load_hooks::LazyLoadHooks;
 #[cfg(feature = "crypto")]
-pub use message_common::MessageError;
+pub use crypto::MessageError;
 #[cfg(feature = "crypto")]
-pub use message_encryptor::MessageEncryptor;
+pub use crypto::message_encryptor::MessageEncryptor;
 #[cfg(feature = "crypto")]
-pub use message_verifier::MessageVerifier;
+pub use crypto::message_verifier::MessageVerifier;
 pub use notifications::{Event, Notifications, SubscriptionId};
 /// Numeric extension traits.
 pub use numeric_ext::{
