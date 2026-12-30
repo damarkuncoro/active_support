@@ -1,0 +1,28 @@
+[package]
+name = "active_support-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.active_support]
+path = ".."
+
+[[bin]]
+name = "iso8601"
+path = "fuzz_targets/iso8601.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "number_helpers"
+path = "fuzz_targets/number_helpers.rs"
+test = false
+doc = false
+bench = false
