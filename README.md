@@ -19,7 +19,7 @@ use active_support::prelude::*;
 - **Range & Pathname**: `RangeExt` (overlaps/overlap, covers_range, sole_item, to_fs) and `PathnameExt` (existence).
 - **Enumerable & Object**: `EnumerableExt` (sum, index_by, index_with, group_by, pluck, pick, exclude, tally, minimum, maximum, many_with, in_order_of) and `ObjectExt` (is_in, presence_cloned), plus `to_query` / `to_query_with_namespace`.
 - **Inquirers, Options & Formatting**: `StringInquirer`, `EnvironmentInquirer`, `ArrayInquirer`, `HashWithIndifferentAccess`, `OrderedOptions`, and `number_helper` (`number_to_delimited`, `number_to_rounded`, `number_to_percentage`, `number_to_currency`, `number_to_human_size`, `number_to_human`, `number_to_phone`).
-- **Utilities & Runtime**: `security_utils` (`secure_compare`, `fixed_length_secure_compare`), `ParameterFilter`, `BacktraceCleaner`, `Notifications`, `EventReporter`, `CacheStore` / `MemoryStore`, `atomic_write`, `FileUpdateChecker`, `ErrorReporter`, `ExecutionContext`, `Deprecation`, `LazyLoadHooks`, `CallbackChain`, `TagStack`, and `benchmark` (`measure`, `realtime`, `realtime_ms`).
+- **Utilities & Runtime**: `security_utils` (`secure_compare`, `fixed_length_secure_compare`), `ParameterFilter`, `BacktraceCleaner`, `Notifications`, `EventReporter`, `CacheStore` / `MemoryStore`, `atomic_write`, `FileUpdateChecker`, `ErrorReporter`, `ExecutionContext`, `Deprecation`, `LazyLoadHooks`, `CallbackChain`, `TagStack`, `MessageVerifier`, `MessageEncryptor`, and `benchmark` (`measure`, `realtime`, `realtime_ms`).
 
 ## Installation
 
@@ -35,6 +35,17 @@ Or use a local path:
 ```toml
 [dependencies]
 active_support = { path = "../active_support" }
+```
+
+## Features
+
+The `crypto` feature is enabled by default and provides `MessageVerifier` and `MessageEncryptor`.
+
+To use only the core helpers and skip crypto dependencies:
+
+```toml
+[dependencies]
+active_support = { version = "0.1", default-features = false }
 ```
 
 ## Quick Example

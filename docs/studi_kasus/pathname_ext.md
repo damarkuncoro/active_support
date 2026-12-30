@@ -23,7 +23,8 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+
+- `tests/` (cari nama modul)
 
 ## Catatan
 

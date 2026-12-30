@@ -6,7 +6,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `benchmark`.
 
 ## API utama
 
-- `pub use realtime:: { ... }`
+- `pub use realtime::{measure, realtime, realtime_ms};`
 
 ## Contoh penggunaan
 
@@ -21,7 +21,7 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/helpers/main.rs`
 
 ## Catatan
 

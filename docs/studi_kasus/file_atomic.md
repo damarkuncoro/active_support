@@ -20,7 +20,7 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/core_modules/main.rs`
 
 ## Catatan
 

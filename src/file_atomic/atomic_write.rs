@@ -2,22 +2,16 @@ use std::fs::{self, File};
 use std::io::{self, Write};
 use std::path::Path;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::time::{SystemTime, UNIX_EPOCH};
 
 static TEMP_COUNTER: AtomicU64 = AtomicU64::new(0);
 
 /// Build a unique temporary path for an atomic write.
 fn unique_temp_path(parent: &Path) -> std::path::PathBuf {
     let counter = TEMP_COUNTER.fetch_add(1, Ordering::Relaxed);
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
-    let nonce = nanos ^ ((counter as u128) << 64) ^ ((std::process::id() as u128) << 32);
     parent.join(format!(
         ".atomic_write.{}.{}.tmp",
         std::process::id(),
-        nonce
+        counter
     ))
 }
 

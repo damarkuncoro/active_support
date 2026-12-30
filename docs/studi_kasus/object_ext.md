@@ -9,7 +9,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `object_ext`.
 - `pub use is_in::is_in;`
 - `pub use object_ext_trait::ObjectExt;`
 - `pub use presence_cloned::presence_cloned;`
-- `pub use to_query:: { ... }`
+- `pub use to_query::{to_query, to_query_with_namespace};`
 
 ## Contoh penggunaan
 
@@ -24,7 +24,8 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+
+- `tests/` (cari nama modul)
 
 ## Catatan
 

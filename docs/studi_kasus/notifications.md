@@ -7,22 +7,25 @@ Modul ini adalah port Rust dari fitur ActiveSupport `notifications`.
 ## API utama
 
 - `pub use event::Event;`
-- `pub use notifications_struct:: { ... }`
+- `pub use notifications_struct::{Notifications, SubscriptionId};`
 
 ## Contoh penggunaan
 
 ```rust
 use active_support::notifications::Notifications;
+use serde_json::json;
 
 fn main() {
     let n = Notifications::new();
-    let _ = n;
+    let _id = n.subscribe(Some("sql"), |e| println!("event: {}", e.name));
+    let result = n.instrument("sql.query", json!({}), || 42);
+    println!("{}", result); // 42
 }
 ```
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/core_modules/main.rs`
 
 ## Catatan
 

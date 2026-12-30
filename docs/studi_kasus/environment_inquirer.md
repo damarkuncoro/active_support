@@ -21,7 +21,7 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/helpers/main.rs`
 
 ## Catatan
 

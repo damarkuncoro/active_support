@@ -12,16 +12,18 @@ Modul ini adalah port Rust dari fitur ActiveSupport `execution_context`.
 
 ```rust
 use active_support::execution_context::ExecutionContext;
+use serde_json::json;
 
 fn main() {
     let ctx = ExecutionContext::new();
-    let _ = ctx;
+    ctx.set("request_id", json!("abc"));
+    println!("{:?}", ctx.get("request_id")); // Some("abc")
 }
 ```
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/helpers/main.rs`
 
 ## Catatan
 

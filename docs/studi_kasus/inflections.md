@@ -38,7 +38,7 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/str/main.rs`
 
 ## Catatan
 

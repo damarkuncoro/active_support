@@ -12,7 +12,7 @@ fn ref_dir() -> String {
 
 fn compatible_ruby(candidate: &str) -> bool {
     Command::new(candidate)
-        .args(["-Ilib", "-e", "require \"active_support\""])
+        .args(["-Ilib", "-e", "require \"active_support\"; require \"active_support/message_verifier\""])
         .current_dir(ref_dir())
         .stderr(Stdio::null())
         .status()
@@ -168,4 +168,131 @@ fn parity_truncate_words() {
     let expected = ruby_eval(code);
     let actual = "Hello world foo".truncate_words(2);
     assert_eq!(actual, expected);
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_message_verifier_generate() {
+    let code = r#"require "active_support"; require "active_support/message_verifier"; class RawSerializer; def dump(value); value; end; def load(value); value; end; end; verifier = ActiveSupport::MessageVerifier.new("secret", digest: "SHA256", serializer: RawSerializer.new); puts verifier.generate("hello")"#;
+    let expected = ruby_eval(code);
+    let actual = active_support::MessageVerifier::new("secret").generate_str("hello");
+    assert_eq!(actual, expected);
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_message_verifier_roundtrip() {
+    let ruby_message = {
+        let code = r#"require "active_support"; require "active_support/message_verifier"; class RawSerializer; def dump(value); value; end; def load(value); value; end; end; verifier = ActiveSupport::MessageVerifier.new("secret", digest: "SHA256", serializer: RawSerializer.new); puts verifier.generate("hello")"#;
+        ruby_eval(code)
+    };
+
+    let rust = active_support::MessageVerifier::new("secret");
+    assert_eq!(rust.verify_str(&ruby_message).unwrap(), "hello");
+
+    let rust_message = rust.generate_str("hello");
+    let code = format!(
+        r#"require "active_support"; require "active_support/message_verifier"; class RawSerializer; def dump(value); value; end; def load(value); value; end; end; verifier = ActiveSupport::MessageVerifier.new("secret", digest: "SHA256", serializer: RawSerializer.new); puts verifier.verify("{}")"#,
+        rust_message
+    );
+    assert_eq!(ruby_eval(&code), "hello");
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_message_verifier_wrong_key_and_tampered() {
+    let ruby_message = {
+        let code = r#"require "active_support"; require "active_support/message_verifier"; class RawSerializer; def dump(value); value; end; def load(value); value; end; end; verifier = ActiveSupport::MessageVerifier.new("secret", digest: "SHA256", serializer: RawSerializer.new); puts verifier.generate("hello")"#;
+        ruby_eval(code)
+    };
+
+    let wrong = active_support::MessageVerifier::new("wrong");
+    assert!(wrong.verify(&ruby_message).is_err());
+
+    let mut tampered = ruby_message.clone();
+    tampered.push('x');
+    assert!(
+        active_support::MessageVerifier::new("secret")
+            .verify(&tampered)
+            .is_err()
+    );
+
+    let code = format!(
+        r#"require "active_support"; require "active_support/message_verifier"; class RawSerializer; def dump(value); value; end; def load(value); value; end; end; verifier = ActiveSupport::MessageVerifier.new("wrong", digest: "SHA256", serializer: RawSerializer.new); puts verifier.verified("{}").nil?"#,
+        ruby_message
+    );
+    assert_eq!(ruby_eval(&code), "true");
+
+    let rust_message = active_support::MessageVerifier::new("secret").generate_str("hello");
+    let mut rust_tampered = rust_message.clone();
+    rust_tampered.push('x');
+    let code = format!(
+        r#"require "active_support"; require "active_support/message_verifier"; class RawSerializer; def dump(value); value; end; def load(value); value; end; end; verifier = ActiveSupport::MessageVerifier.new("secret", digest: "SHA256", serializer: RawSerializer.new); puts verifier.verified("{}").nil?"#,
+        rust_tampered
+    );
+    assert_eq!(ruby_eval(&code), "true");
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_message_encryptor_roundtrip() {
+    let key = [b'a'; 32];
+    let ruby_encrypted = {
+        let code = r#"require "active_support"; require "active_support/message_encryptor"; encryptor = ActiveSupport::MessageEncryptor.new("a" * 32, cipher: "aes-256-gcm"); puts encryptor.send(:encrypt, "hello")"#;
+        ruby_eval(code)
+    };
+
+    let rust = active_support::MessageEncryptor::from_key(key);
+    assert_eq!(rust.decrypt_str(&ruby_encrypted).unwrap(), "hello");
+
+    let rust_encrypted = rust.encrypt_str("hello").unwrap();
+    let code = format!(
+        r#"require "active_support"; require "active_support/message_encryptor"; encryptor = ActiveSupport::MessageEncryptor.new("a" * 32, cipher: "aes-256-gcm"); puts encryptor.send(:decrypt, "{}")"#,
+        rust_encrypted
+    );
+    assert_eq!(ruby_eval(&code), "hello");
+}
+
+#[test]
+#[ignore = "requires the bundled Ruby reference and a compatible ruby"]
+fn parity_message_encryptor_wrong_key_and_tampered() {
+    let key = [b'a'; 32];
+    let wrong_key = [b'b'; 32];
+
+    let ruby_encrypted = {
+        let code = r#"require "active_support"; require "active_support/message_encryptor"; encryptor = ActiveSupport::MessageEncryptor.new("a" * 32, cipher: "aes-256-gcm"); puts encryptor.send(:encrypt, "hello")"#;
+        ruby_eval(code)
+    };
+
+    assert!(
+        active_support::MessageEncryptor::from_key(wrong_key)
+            .decrypt(&ruby_encrypted)
+            .is_err()
+    );
+
+    let mut tampered = ruby_encrypted.clone();
+    tampered.push('x');
+    assert!(
+        active_support::MessageEncryptor::from_key(key)
+            .decrypt(&tampered)
+            .is_err()
+    );
+
+    let rust_encrypted = active_support::MessageEncryptor::from_key(key)
+        .encrypt_str("hello")
+        .unwrap();
+    let mut rust_tampered = rust_encrypted.clone();
+    rust_tampered.push('x');
+
+    let code = format!(
+        r#"require "active_support"; require "active_support/message_encryptor"; encryptor = ActiveSupport::MessageEncryptor.new("a" * 32, cipher: "aes-256-gcm"); begin; encryptor.send(:decrypt, "{}"); rescue StandardError; puts "error"; else; puts "ok"; end"#,
+        rust_tampered
+    );
+    assert_eq!(ruby_eval(&code), "error");
+
+    let code = format!(
+        r#"require "active_support"; require "active_support/message_encryptor"; encryptor = ActiveSupport::MessageEncryptor.new("b" * 32, cipher: "aes-256-gcm"); begin; encryptor.send(:decrypt, "{}"); rescue StandardError; puts "error"; else; puts "ok"; end"#,
+        rust_encrypted
+    );
+    assert_eq!(ruby_eval(&code), "error");
 }

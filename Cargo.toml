@@ -6,9 +6,21 @@ description = "A Rust port of Ruby on Rails ActiveSupport core extensions"
 license = "MIT"
 rust-version = "1.85"
 
+[features]
+# `crypto` enables MessageVerifier and MessageEncryptor.
+default = ["crypto"]
+crypto = ["dep:aes-gcm", "dep:base64", "dep:getrandom", "dep:hex", "dep:hmac", "dep:pbkdf2", "dep:sha2"]
+
 [dependencies]
+aes-gcm = { version = "0.11.1", optional = true }
+base64 = { version = "0.23.1", optional = true }
 chrono = { version = "0.4", features = ["serde"] }
+getrandom = { version = "0.4.4", optional = true }
+hex = { version = "0.4.3", optional = true }
+hmac = { version = "0.13.0", optional = true }
+pbkdf2 = { version = "0.13.0", optional = true }
 serde_json = "1.0"
+sha2 = { version = "0.11.0", optional = true }
 
 [dev-dependencies]
 chrono = { version = "0.4", features = ["serde"] }

@@ -63,10 +63,7 @@ fn is_html_entity(rest: &str) -> bool {
     if body.is_empty() {
         return false;
     }
-    if let Some(hex) = body
-        .strip_prefix("#x")
-        .or_else(|| body.strip_prefix("#X"))
-    {
+    if let Some(hex) = body.strip_prefix("#x").or_else(|| body.strip_prefix("#X")) {
         !hex.is_empty() && hex.bytes().all(|b| b.is_ascii_hexdigit())
     } else if let Some(dec) = body.strip_prefix('#') {
         !dec.is_empty() && dec.bytes().all(|b| b.is_ascii_digit())

@@ -6,7 +6,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `parameter_filter`.
 
 ## API utama
 
-- `pub use parameter_filter_struct:: { ... }`
+- `pub use parameter_filter_struct::{FILTERED, ParameterFilter};`
 
 ## Contoh penggunaan
 
@@ -21,7 +21,7 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/core_modules/main.rs`
 
 ## Catatan
 

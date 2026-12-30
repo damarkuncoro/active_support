@@ -27,6 +27,7 @@ fn main() {
 
 ## Referensi uji
 
+- `tests/parity/main.rs`
 - `tests/number_helper/main.rs`
 
 ## Catatan

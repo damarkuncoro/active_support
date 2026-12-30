@@ -6,7 +6,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `blank`.
 
 ## API utama
 
-- `pub use blank_trait:: { ... }`
+- `pub use blank_trait::{Blank, Present};`
 
 ## Contoh penggunaan
 
@@ -21,7 +21,9 @@ fn main() {
 
 ## Referensi uji
 
+- `tests/array/main.rs`
 - `tests/blank/main.rs`
+- `tests/utilities/main.rs`
 
 ## Catatan
 

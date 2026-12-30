@@ -8,7 +8,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `security_utils`.
 
 - `pub use fixed_length_secure_compare::fixed_length_secure_compare;`
 - `pub use secure_compare::secure_compare;`
-- `pub use secure_compare_rotator:: { ... }`
+- `pub use secure_compare_rotator::{InvalidMatch, SecureCompareRotator};`
 
 ## Contoh penggunaan
 
@@ -22,7 +22,7 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/utilities/main.rs`
 
 ## Catatan
 

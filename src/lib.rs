@@ -38,6 +38,8 @@ pub mod duration;
 pub mod enumerable_ext;
 /// Environment string wrapper (`EnvironmentInquirer`).
 pub mod environment_inquirer;
+/// HTML and JSON escaping helpers (`html_escape`, `json_escape`).
+pub mod erb_util;
 /// Thread-safe error reporting hub (`ErrorReporter`).
 pub mod error_reporter;
 /// Structured event reporter (`EventReporter`).
@@ -56,6 +58,14 @@ pub mod hash_with_indifferent_access;
 pub mod inflections;
 /// Lazy load hook registry (`LazyLoadHooks`).
 pub mod lazy_load_hooks;
+#[cfg(feature = "crypto")]
+mod message_common;
+#[cfg(feature = "crypto")]
+/// Message encryption helper (`MessageEncryptor`).
+pub mod message_encryptor;
+#[cfg(feature = "crypto")]
+/// Message signing helper (`MessageVerifier`).
+pub mod message_verifier;
 /// Thread-safe instrumentation pub/sub (`Notifications`).
 pub mod notifications;
 /// Number formatting helpers (`NumberHelper`).
@@ -72,6 +82,8 @@ pub mod parameter_filter;
 pub mod pathname_ext;
 /// Range core extensions (`overlaps`, `covers_range`, `sole_item`, `to_fs`).
 pub mod range_ext;
+/// Rescuable handler registry (`Rescuable`).
+pub mod rescuable;
 /// Constant-time string comparison utilities (`SecurityUtils`).
 pub mod security_utils;
 /// String core extensions (`squish`, `truncate`, `indent`, ...).
@@ -97,6 +109,7 @@ pub use duration::{ActiveDuration, ISO8601ParseError, parse_iso8601};
 /// Enumerable extension trait.
 pub use enumerable_ext::EnumerableExt;
 pub use environment_inquirer::EnvironmentInquirer;
+pub use erb_util::{h, html_escape, html_escape_once, j, json_escape};
 pub use error_reporter::{ErrorReport, ErrorReporter, ErrorSeverity, ErrorSubscriptionId};
 pub use event_reporter::{EventRecord, EventReporter, EventSubscriptionId};
 pub use execution_context::ExecutionContext;
@@ -109,6 +122,12 @@ pub use hash_with_indifferent_access::HashWithIndifferentAccess;
 /// Inflection trait.
 pub use inflections::Inflector;
 pub use lazy_load_hooks::LazyLoadHooks;
+#[cfg(feature = "crypto")]
+pub use message_common::MessageError;
+#[cfg(feature = "crypto")]
+pub use message_encryptor::MessageEncryptor;
+#[cfg(feature = "crypto")]
+pub use message_verifier::MessageVerifier;
 pub use notifications::{Event, Notifications, SubscriptionId};
 /// Numeric extension traits.
 pub use numeric_ext::{
@@ -124,6 +143,7 @@ pub use parameter_filter::ParameterFilter;
 pub use pathname_ext::PathnameExt;
 /// Range extension trait and error type.
 pub use range_ext::{RangeExt, SoleItemExpectedError};
+pub use rescuable::Rescuable;
 /// String extension trait.
 pub use str_ext::StrExt;
 /// String and array inquiry wrappers.

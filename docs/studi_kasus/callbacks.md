@@ -14,14 +14,17 @@ Modul ini adalah port Rust dari fitur ActiveSupport `callbacks`.
 use active_support::callbacks::CallbackChain;
 
 fn main() {
-    let chain = CallbackChain::<i32>::new();
-    let _ = chain;
+    let mut chain = CallbackChain::<i32>::new();
+    chain.before(|x| { *x += 1; true });
+    let mut target = 0;
+    let result = chain.run(&mut target, |x| *x * 2);
+    println!("{:?} (target={})", result, target); // Some(2) (target=1)
 }
 ```
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/runtime/main.rs`
 
 ## Catatan
 

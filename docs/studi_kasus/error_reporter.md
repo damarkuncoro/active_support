@@ -6,22 +6,24 @@ Modul ini adalah port Rust dari fitur ActiveSupport `error_reporter`.
 
 ## API utama
 
-- `pub use error_reporter_struct:: { ... }`
+- `pub use error_reporter_struct::{`
 
 ## Contoh penggunaan
 
 ```rust
-use active_support::error_reporter::ErrorReporter;
+use active_support::error_reporter::{ErrorReporter, ErrorSeverity};
+use serde_json::json;
 
 fn main() {
     let reporter = ErrorReporter::new();
-    let _ = reporter;
+    let _id = reporter.subscribe(|r| println!("{} ({:?})", r.message, r.severity));
+    reporter.report("boom", false, ErrorSeverity::Error, json!({}), "app");
 }
 ```
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/runtime/main.rs`
 
 ## Catatan
 

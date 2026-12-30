@@ -6,11 +6,11 @@ Modul ini adalah port Rust dari fitur ActiveSupport `range_ext`.
 
 ## API utama
 
-- `pub use covers_range:: { ... }`
-- `pub use overlaps:: { ... }`
+- `pub use covers_range::{covers_range, covers_range_inclusive};`
+- `pub use overlaps::{overlaps, overlaps_inclusive};`
 - `pub use range_ext_trait::RangeExt;`
 - `pub use sole_error::SoleItemExpectedError;`
-- `pub use to_fs:: { ... }`
+- `pub use to_fs::{to_fs_range, to_fs_range_inclusive};`
 
 ## Contoh penggunaan
 
@@ -25,7 +25,7 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/range/main.rs`
 
 ## Catatan
 

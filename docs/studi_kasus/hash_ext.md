@@ -40,7 +40,8 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/hash/main.rs`
+- `tests/utilities/main.rs`
 
 ## Catatan
 

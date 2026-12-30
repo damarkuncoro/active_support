@@ -7,9 +7,9 @@ Modul ini adalah port Rust dari fitur ActiveSupport `duration`.
 ## API utama
 
 - `pub use active_duration::ActiveDuration;`
-- `pub use constants:: { ... }`
+- `pub use constants::{`
 - `pub use iso8601::to_iso8601;`
-- `pub use iso8601_parser:: { ... }`
+- `pub use iso8601_parser::{ISO8601ParseError, parse_iso8601};`
 
 ## Contoh penggunaan
 
@@ -24,7 +24,8 @@ fn main() {
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/runtime/main.rs`
+- `tests/core_modules/main.rs`
 
 ## Catatan
 

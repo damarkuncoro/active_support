@@ -14,14 +14,15 @@ Modul ini adalah port Rust dari fitur ActiveSupport `deprecation`.
 use active_support::deprecation::Deprecation;
 
 fn main() {
-    let d = Deprecation::new("2.0", "old");
-    let _ = d;
+    let d = Deprecation::new("2.0", "active_support");
+    let msg = d.warn("old_api is deprecated");
+    println!("{}", msg);
 }
 ```
 
 ## Referensi uji
 
-- `tests/ (cari nama modul)`
+- `tests/helpers/main.rs`
 
 ## Catatan
 
