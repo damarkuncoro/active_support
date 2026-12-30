@@ -68,6 +68,14 @@ pub mod error_reporter;
 pub mod callbacks;
 /// Tagged logging stack (`TagStack`).
 pub mod tagged_logging;
+/// Monotonic benchmarking helpers (`measure`, `realtime`, `realtime_ms`).
+pub mod benchmark;
+/// Lazy load hook registry (`LazyLoadHooks`).
+pub mod lazy_load_hooks;
+/// Filesystem modification watcher (`FileUpdateChecker`).
+pub mod file_update_checker;
+/// Structured event reporter (`EventReporter`).
+pub mod event_reporter;
 
 /// `blank?`/`present?`/`presence` traits.
 pub use blank::{Blank, Present};
@@ -107,6 +115,10 @@ pub use file_atomic::atomic_write;
 pub use error_reporter::{ErrorReport, ErrorReporter, ErrorSeverity, ErrorSubscriptionId};
 pub use callbacks::CallbackChain;
 pub use tagged_logging::TagStack;
+pub use benchmark::{measure, realtime, realtime_ms};
+pub use lazy_load_hooks::LazyLoadHooks;
+pub use file_update_checker::FileUpdateChecker;
+pub use event_reporter::{EventRecord, EventReporter, EventSubscriptionId};
 /// Inflection trait.
 pub use inflections::Inflector;
 

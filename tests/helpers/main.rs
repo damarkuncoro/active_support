@@ -1,0 +1,95 @@
+use std::sync::{Arc, Mutex};
+use std::thread;
+use std::time::Duration;
+
+use active_support::{
+    EventReporter, FileUpdateChecker, LazyLoadHooks, measure, realtime, realtime_ms,
+};
+use serde_json::json;
+
+#[test]
+fn benchmark_validation() {
+    let (val, dur) = measure(|| {
+        thread::sleep(Duration::from_millis(5));
+        123
+    });
+    assert_eq!(val, 123);
+    assert!(dur >= Duration::from_millis(4));
+
+    let secs = realtime(|| thread::sleep(Duration::from_millis(2)));
+    assert!(secs >= 0.001);
+    let ms = realtime_ms(|| thread::sleep(Duration::from_millis(2)));
+    assert!(ms >= 1.0);
+}
+
+#[test]
+fn lazy_load_hooks_validation() {
+    let hooks: LazyLoadHooks<String> = LazyLoadHooks::new();
+    let seen = Arc::new(Mutex::new(Vec::<String>::new()));
+
+    let s1 = Arc::clone(&seen);
+    hooks.on_load("db", true, move |cfg| {
+        s1.lock().unwrap().push(format!("once:{}", cfg));
+    });
+    assert!(!hooks.is_loaded("db"));
+
+    hooks.run_load_hooks("db", "pg".to_string());
+    assert!(hooks.is_loaded("db"));
+    hooks.run_load_hooks("db", "sqlite".to_string());
+
+    // Hook registered after load runs immediately.
+    let s2 = Arc::clone(&seen);
+    hooks.on_load("db", true, move |cfg| {
+        s2.lock().unwrap().push(format!("late:{}", cfg));
+    });
+
+    assert_eq!(
+        *seen.lock().unwrap(),
+        vec!["once:pg".to_string(), "late:pg".to_string()]
+    );
+}
+
+#[test]
+fn file_update_checker_validation() {
+    let dir = std::env::temp_dir().join(format!("as_fuc_test_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("config.txt");
+    std::fs::write(&file, b"v1").unwrap();
+
+    let mut checker = FileUpdateChecker::new([file.clone()]);
+    assert!(!checker.is_updated());
+    assert_eq!(checker.execute_if_updated(|| 1), None);
+
+    thread::sleep(Duration::from_millis(20));
+    let new_file = dir.join("extra.txt");
+    let mut checker2 = FileUpdateChecker::new([file.clone(), new_file.clone()]);
+    std::fs::write(&new_file, b"added").unwrap();
+    assert!(checker2.is_updated());
+    assert_eq!(checker2.execute_if_updated(|| "reloaded"), Some("reloaded"));
+    assert!(!checker2.is_updated());
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn event_reporter_validation() {
+    let reporter = EventReporter::new();
+    let events = Arc::new(Mutex::new(Vec::new()));
+    let cb_events = Arc::clone(&events);
+
+    let id = reporter.subscribe(move |rec| {
+        cb_events.lock().unwrap().push(rec.clone());
+    });
+
+    reporter.set_context("request_id", json!("abc-123"));
+    reporter.notify("user_created", json!({"id": 7}));
+    assert!(reporter.unsubscribe(id));
+    reporter.notify("ignored", json!({}));
+
+    let captured = events.lock().unwrap();
+    assert_eq!(captured.len(), 1);
+    assert_eq!(captured[0].name, "user_created");
+    assert_eq!(captured[0].payload["id"], 7);
+    assert_eq!(captured[0].context["request_id"], "abc-123");
+    assert!(captured[0].timestamp_nanos > 0);
+}
