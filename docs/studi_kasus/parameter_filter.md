@@ -1,0 +1,29 @@
+# Studi kasus: `parameter_filter`
+
+Modul ini adalah port Rust dari fitur ActiveSupport `parameter_filter`.
+
+**Ringkasan:** `ActiveSupport::ParameterFilter` port.
+
+## API utama
+
+- `pub use parameter_filter_struct:: { ... }`
+
+## Contoh penggunaan
+
+```rust
+use active_support::parameter_filter::ParameterFilter;
+
+fn main() {
+    let filter = ParameterFilter::new(vec!["password".to_string()]);
+    println!("{:?}", filter);
+}
+```
+
+## Referensi uji
+
+- `tests/ (cari nama modul)`
+
+## Catatan
+
+- Bawa trait yang diperlukan ke scope dengan `use active_support::prelude::*;`.
+- Untuk perilaku persis Rails, jalankan uji paritas: `cargo test --test parity -- --ignored`.
