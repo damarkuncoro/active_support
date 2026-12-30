@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Add runnable examples and CI build step.
+- Add package metadata and changelog.
+- Add fuzz targets for ISO8601 and number helpers.
+- Resolve branch divergence with origin.
+
 ## 0.1.0
 
 - Initial release.

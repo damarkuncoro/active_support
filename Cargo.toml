@@ -1,14 +1,17 @@
 [package]
 name = "active_support"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "A Rust port of Ruby on Rails ActiveSupport core extensions"
 license = "MIT"
 readme = "README.md"
 keywords = ["activesupport", "rails", "utilities", "extensions"]
 categories = ["development-tools", "text-processing"]
-authors = ["active_support contributors"]
+authors = ["Damar Kuncoro"]
 documentation = "https://docs.rs/active_support"
+repository = "https://github.com/damarkuncoro/active_support"
+homepage = "https://github.com/damarkuncoro/active_support"
+exclude = ["tests", "docs", "fuzz", ".github"]
 rust-version = "1.85"
 
 [features]

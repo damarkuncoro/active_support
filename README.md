@@ -74,6 +74,18 @@ cargo run --example crypto
 - `examples/basic.rs`: strings, inflection, arrays, and number formatting.
 - `examples/crypto.rs`: `MessageVerifier` and `MessageEncryptor`.
 
+
+## Fuzzing
+
+Install nightly Rust and `cargo-fuzz`, then run:
+
+```sh
+cargo +nightly fuzz run iso8601
+cargo +nightly fuzz run number_helpers
+```
+
+Each target runs until stopped. For a bounded run, add `-max_total_time=60`.
+
 ## Documentation
 
 See `DOCUMENTATION.md` for a full 5W1H reference of every function and usage examples.
