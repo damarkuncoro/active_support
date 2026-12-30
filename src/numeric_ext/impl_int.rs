@@ -1,28 +1,27 @@
-use chrono::{DateTime, Duration, Utc};
-use super::{DurationExt, NumericExt};
+use chrono::Duration;
+use super::constants::{DAYS_PER_MONTH, DAYS_PER_YEAR, EB, GB, KB, MB, PB, TB};
+use super::{ByteSizeExt, TimeDurationExt};
 
 macro_rules! impl_numeric_int {
     ($t:ty) => {
-        impl NumericExt for $t {
+        impl ByteSizeExt for $t {
             fn bytes(&self) -> i64 { *self as i64 }
-            fn kilobytes(&self) -> i64 { *self as i64 * 1024 }
-            fn megabytes(&self) -> i64 { *self as i64 * 1024 * 1024 }
-            fn gigabytes(&self) -> i64 { *self as i64 * 1024 * 1024 * 1024 }
-            fn terabytes(&self) -> i64 { (*self as i64).saturating_mul(1024 * 1024 * 1024 * 1024) }
-            fn petabytes(&self) -> i64 { (*self as i64).saturating_mul(1024 * 1024 * 1024 * 1024 * 1024) }
-            fn exabytes(&self) -> i64 { (*self as i64).saturating_mul(1_152_921_504_606_846_976) }
+            fn kilobytes(&self) -> i64 { (*self as i64).saturating_mul(KB) }
+            fn megabytes(&self) -> i64 { (*self as i64).saturating_mul(MB) }
+            fn gigabytes(&self) -> i64 { (*self as i64).saturating_mul(GB) }
+            fn terabytes(&self) -> i64 { (*self as i64).saturating_mul(TB) }
+            fn petabytes(&self) -> i64 { (*self as i64).saturating_mul(PB) }
+            fn exabytes(&self) -> i64 { (*self as i64).saturating_mul(EB) }
+        }
 
+        impl TimeDurationExt for $t {
             fn seconds(&self) -> Duration { Duration::seconds(*self as i64) }
             fn minutes(&self) -> Duration { Duration::minutes(*self as i64) }
             fn hours(&self) -> Duration { Duration::hours(*self as i64) }
             fn days(&self) -> Duration { Duration::days(*self as i64) }
             fn weeks(&self) -> Duration { Duration::weeks(*self as i64) }
-            fn months(&self) -> Duration { Duration::days(*self as i64 * 30) }
-            fn years(&self) -> Duration { Duration::days(*self as i64 * 365) }
-
-            fn ago(&self) -> DateTime<Utc> { (Duration::seconds(*self as i64)).ago() }
-            fn since(&self, base: DateTime<Utc>) -> DateTime<Utc> { base + Duration::seconds(*self as i64) }
-            fn until(&self, base: DateTime<Utc>) -> DateTime<Utc> { base - Duration::seconds(*self as i64) }
+            fn months(&self) -> Duration { Duration::days((*self as i64).saturating_mul(DAYS_PER_MONTH)) }
+            fn years(&self) -> Duration { Duration::days((*self as i64).saturating_mul(DAYS_PER_YEAR)) }
         }
     };
 }

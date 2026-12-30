@@ -1,28 +1,44 @@
-use chrono::{DateTime, Duration, Utc};
-use super::{DurationExt, NumericExt};
+use chrono::Duration;
+use super::constants::{
+    DAYS_PER_MONTH, DAYS_PER_YEAR, EB, GB, KB, MB, NANOS_PER_SECOND, PB, SECONDS_PER_DAY,
+    SECONDS_PER_HOUR, SECONDS_PER_MINUTE, SECONDS_PER_WEEK, TB,
+};
+use super::{ByteSizeExt, TimeDurationExt};
 
 macro_rules! impl_numeric_float {
     ($t:ty) => {
-        impl NumericExt for $t {
+        impl ByteSizeExt for $t {
             fn bytes(&self) -> i64 { *self as i64 }
-            fn kilobytes(&self) -> i64 { (*self * 1024.0) as i64 }
-            fn megabytes(&self) -> i64 { (*self * 1024.0 * 1024.0) as i64 }
-            fn gigabytes(&self) -> i64 { (*self * 1024.0 * 1024.0 * 1024.0) as i64 }
-            fn terabytes(&self) -> i64 { (*self * 1024.0 * 1024.0 * 1024.0 * 1024.0) as i64 }
-            fn petabytes(&self) -> i64 { (*self * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0) as i64 }
-            fn exabytes(&self) -> i64 { (*self * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0) as i64 }
+            fn kilobytes(&self) -> i64 { (*self * KB as $t) as i64 }
+            fn megabytes(&self) -> i64 { (*self * MB as $t) as i64 }
+            fn gigabytes(&self) -> i64 { (*self * GB as $t) as i64 }
+            fn terabytes(&self) -> i64 { (*self * TB as $t) as i64 }
+            fn petabytes(&self) -> i64 { (*self * PB as $t) as i64 }
+            fn exabytes(&self) -> i64 { (*self * EB as $t) as i64 }
+        }
 
-            fn seconds(&self) -> Duration { Duration::nanoseconds((*self * 1_000_000_000.0) as i64) }
-            fn minutes(&self) -> Duration { Duration::nanoseconds((*self * 60.0 * 1_000_000_000.0) as i64) }
-            fn hours(&self) -> Duration { Duration::nanoseconds((*self * 3600.0 * 1_000_000_000.0) as i64) }
-            fn days(&self) -> Duration { Duration::nanoseconds((*self * 86400.0 * 1_000_000_000.0) as i64) }
-            fn weeks(&self) -> Duration { Duration::nanoseconds((*self * 604800.0 * 1_000_000_000.0) as i64) }
-            fn months(&self) -> Duration { Duration::nanoseconds((*self * 30.0 * 86400.0 * 1_000_000_000.0) as i64) }
-            fn years(&self) -> Duration { Duration::nanoseconds((*self * 365.0 * 86400.0 * 1_000_000_000.0) as i64) }
-
-            fn ago(&self) -> DateTime<Utc> { (Duration::nanoseconds((*self * 1_000_000_000.0) as i64)).ago() }
-            fn since(&self, base: DateTime<Utc>) -> DateTime<Utc> { base + Duration::nanoseconds((*self * 1_000_000_000.0) as i64) }
-            fn until(&self, base: DateTime<Utc>) -> DateTime<Utc> { base - Duration::nanoseconds((*self * 1_000_000_000.0) as i64) }
+        impl TimeDurationExt for $t {
+            fn seconds(&self) -> Duration {
+                Duration::nanoseconds((*self * NANOS_PER_SECOND as $t) as i64)
+            }
+            fn minutes(&self) -> Duration {
+                Duration::nanoseconds((*self * SECONDS_PER_MINUTE as $t * NANOS_PER_SECOND as $t) as i64)
+            }
+            fn hours(&self) -> Duration {
+                Duration::nanoseconds((*self * SECONDS_PER_HOUR as $t * NANOS_PER_SECOND as $t) as i64)
+            }
+            fn days(&self) -> Duration {
+                Duration::nanoseconds((*self * SECONDS_PER_DAY as $t * NANOS_PER_SECOND as $t) as i64)
+            }
+            fn weeks(&self) -> Duration {
+                Duration::nanoseconds((*self * SECONDS_PER_WEEK as $t * NANOS_PER_SECOND as $t) as i64)
+            }
+            fn months(&self) -> Duration {
+                Duration::nanoseconds((*self * DAYS_PER_MONTH as $t * SECONDS_PER_DAY as $t * NANOS_PER_SECOND as $t) as i64)
+            }
+            fn years(&self) -> Duration {
+                Duration::nanoseconds((*self * DAYS_PER_YEAR as $t * SECONDS_PER_DAY as $t * NANOS_PER_SECOND as $t) as i64)
+            }
         }
     };
 }

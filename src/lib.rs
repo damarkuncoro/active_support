@@ -14,6 +14,8 @@
 //! use active_support::StrExt;
 //! ```
 
+mod internal;
+
 /// Blank/present helpers (`blank?`, `present?`, `presence`).
 pub mod blank;
 /// String core extensions (`squish`, `truncate`, `indent`, ...).
@@ -39,12 +41,12 @@ pub use blank::{Blank, Present};
 pub use str_ext::StrExt;
 /// Array extension trait.
 pub use array_ext::ArrayExt;
-/// Hash extension trait.
-pub use hash_ext::HashExt;
-/// Numeric extension trait.
-pub use numeric_ext::NumericExt;
-/// Time extension trait.
-pub use time_ext::TimeExt;
+/// Hash extension traits.
+pub use hash_ext::{HashExt, HashOptionExt};
+/// Numeric extension traits.
+pub use numeric_ext::{ByteSizeExt, DurationExt, NumericExt, RelativeTimeExt, TimeDurationExt};
+/// Time and date extension traits.
+pub use time_ext::{DateExt, TimeExt};
 /// Enumerable extension trait.
 pub use enumerable_ext::EnumerableExt;
 /// Object extension trait.
@@ -62,18 +64,16 @@ pub mod prelude {
     pub use crate::array_ext::ArrayExt;
     /// Hash extension trait.
     pub use crate::hash_ext::HashExt;
-    /// Numeric extension trait.
-    pub use crate::numeric_ext::NumericExt;
-    /// Time extension trait.
-    pub use crate::time_ext::TimeExt;
+    /// Numeric extension traits.
+    pub use crate::numeric_ext::{
+        ByteSizeExt, DurationExt, NumericExt, RelativeTimeExt, TimeDurationExt,
+    };
+    /// Time and date extension traits.
+    pub use crate::time_ext::{DateExt, TimeExt};
     /// Enumerable extension trait.
     pub use crate::enumerable_ext::EnumerableExt;
     /// Object extension trait.
     pub use crate::object_ext::ObjectExt;
     /// Inflection trait.
     pub use crate::inflections::Inflector;
-    /// Date extension trait.
-    pub use crate::time_ext::DateExt;
-    /// Duration extension trait.
-    pub use crate::numeric_ext::DurationExt;
 }

@@ -1,16 +1,10 @@
+use crate::internal::capitalize;
 
-/// Humanize a string.
+/// Humanize a string by replacing underscores with spaces, stripping trailing `_id`, and capitalizing.
 pub fn humanize(s: &str) -> String {
     let mut t = s.replace('_', " ");
-    // strip trailing _id
-    if t.ends_with(" id") {
-        t = t[..t.len() - 3].to_string();
+    if let Some(stripped) = t.strip_suffix(" id") {
+        t = stripped.to_string();
     }
-    // capitalize first
-    let mut chars: Vec<char> = t.chars().collect();
-    if let Some(first) = chars.first_mut() {
-        *first = first.to_uppercase().next().unwrap_or(*first);
-    }
-    chars.into_iter().collect()
+    capitalize(&t)
 }
-

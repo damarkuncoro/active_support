@@ -1,12 +1,12 @@
 use chrono::{DateTime, Duration, Utc};
 
-/// Duration helpers.
+/// Relative time helpers for `chrono::Duration`.
 pub trait DurationExt {
-    /// Ago.
+    /// Returns `Utc::now() - self`.
     fn ago(&self) -> DateTime<Utc>;
-    /// Since.
+    /// Returns `base + self`.
     fn since(&self, base: DateTime<Utc>) -> DateTime<Utc>;
-    /// Until.
+    /// Returns `base - self`.
     fn until(&self, base: DateTime<Utc>) -> DateTime<Utc>;
 }
 

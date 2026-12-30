@@ -4,8 +4,7 @@ pub fn split<T: PartialEq + Clone>(slice: &[T], value: &T) -> Vec<Vec<T>> {
     let mut current = Vec::new();
     for x in slice {
         if x == value {
-            groups.push(current.clone());
-            current.clear();
+            groups.push(std::mem::take(&mut current));
         } else {
             current.push(x.clone());
         }

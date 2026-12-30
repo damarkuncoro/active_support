@@ -1,14 +1,10 @@
-/// Substring up to an index.
+use crate::internal::normalize_to_index;
+
+/// Substring up to and including an index (negative counts from the end).
 pub fn to(s: &str, index: isize) -> String {
     let chars: Vec<char> = s.chars().collect();
-    let len = chars.len() as isize;
-    let i = if index < 0 {
-        (len + index).max(-1)
-    } else {
-        index.min(len - 1)
-    };
-    if i < 0 {
-        return String::new();
+    match normalize_to_index(chars.len(), index) {
+        Some(i) => chars[..=i].iter().collect(),
+        None => String::new(),
     }
-    chars[..=(i as usize)].iter().collect()
 }

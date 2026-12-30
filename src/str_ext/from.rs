@@ -1,12 +1,9 @@
-/// Substring from an index.
+use crate::internal::normalize_from_index;
+
+/// Substring from an index (negative counts from the end).
 pub fn from(s: &str, index: isize) -> String {
     let chars: Vec<char> = s.chars().collect();
-    let len = chars.len() as isize;
-    let i = if index < 0 {
-        (len + index).max(0)
-    } else {
-        index.min(len)
-    } as usize;
+    let i = normalize_from_index(chars.len(), index);
     if i >= chars.len() {
         return String::new();
     }

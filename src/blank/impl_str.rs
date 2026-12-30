@@ -1,12 +1,7 @@
 use super::Blank;
 
 impl Blank for str {
-    fn is_blank(&self) -> bool {
-        self.trim().is_empty()
-    }
-}
-
-impl Blank for String {
+    /// A string slice is blank if it contains only whitespace.
     fn is_blank(&self) -> bool {
         self.trim().is_empty()
     }

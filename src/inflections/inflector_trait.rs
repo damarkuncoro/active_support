@@ -1,4 +1,7 @@
-use super::*;
+use super::{
+    camelize, classify, dasherize, deconstantize, demodulize, foreign_key, humanize, ordinalize,
+    parameterize, pluralize, singularize, tableize, titleize, underscore,
+};
 
 /// Inflection helpers ported from ActiveSupport.
 pub trait Inflector {
@@ -58,7 +61,7 @@ impl Inflector for str {
         underscore(self)
     }
     fn dasherize(&self) -> String {
-        self.underscore().replace('_', "-")
+        dasherize(self)
     }
     fn titleize(&self) -> String {
         titleize(self)
@@ -73,7 +76,7 @@ impl Inflector for str {
         parameterize(self, separator)
     }
     fn tableize(&self) -> String {
-        self.underscore().pluralize()
+        tableize(self)
     }
     fn classify(&self) -> String {
         classify(self)
