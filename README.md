@@ -82,6 +82,8 @@ Install nightly Rust and `cargo-fuzz`, then run:
 ```sh
 cargo +nightly fuzz run iso8601
 cargo +nightly fuzz run number_helpers
+cargo +nightly fuzz run message_verifier
+cargo +nightly fuzz run message_encryptor
 ```
 
 Each target runs until stopped. For a bounded run, add `-max_total_time=60`.

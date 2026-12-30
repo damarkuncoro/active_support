@@ -55,3 +55,9 @@ jobs:
 
       - name: Run number helper fuzz target
         run: cargo +nightly fuzz run number_helpers -- -max_total_time=30
+
+      - name: Run message verifier fuzz target
+        run: cargo +nightly fuzz run message_verifier -- -max_total_time=30
+
+      - name: Run message encryptor fuzz target
+        run: cargo +nightly fuzz run message_encryptor -- -max_total_time=30

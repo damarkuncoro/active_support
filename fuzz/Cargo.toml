@@ -21,6 +21,20 @@ doc = false
 bench = false
 
 [[bin]]
+name = "message_verifier"
+path = "fuzz_targets/message_verifier.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "message_encryptor"
+path = "fuzz_targets/message_encryptor.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "number_helpers"
 path = "fuzz_targets/number_helpers.rs"
 test = false
