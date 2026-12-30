@@ -3,9 +3,69 @@ use std::thread;
 use std::time::Duration;
 
 use active_support::{
-    EventReporter, FileUpdateChecker, LazyLoadHooks, measure, realtime, realtime_ms,
+    Deprecation, EnvironmentInquirer, EventReporter, ExecutionContext, FileUpdateChecker,
+    LazyLoadHooks, measure, realtime, realtime_ms, to_query, to_query_with_namespace,
 };
 use serde_json::json;
+
+#[test]
+fn to_query_validation() {
+    let q = to_query(&json!({ "name": "David", "nationality": "Danish" }));
+    assert_eq!(q, "name=David&nationality=Danish");
+
+    let ns = to_query_with_namespace(
+        &json!({ "name": "Alice Smith", "empty": {} }),
+        Some("user"),
+    );
+    assert_eq!(ns, "user%5Bname%5D=Alice+Smith");
+
+    let arr = to_query(&json!({ "hobbies": ["Rails", "coding"] }));
+    assert_eq!(arr, "hobbies%5B%5D=Rails&hobbies%5B%5D=coding");
+
+    let null_q = to_query(&json!({ "empty_flag": null }));
+    assert_eq!(null_q, "empty_flag");
+}
+
+#[test]
+fn environment_inquirer_validation() {
+    let dev = EnvironmentInquirer::new("development").unwrap();
+    assert!(dev.is_development());
+    assert!(dev.is_local());
+    assert!(!dev.is_production());
+    assert!(dev.is("development"));
+
+    let prod = EnvironmentInquirer::new("production").unwrap();
+    assert!(prod.is_production());
+    assert!(!prod.is_local());
+
+    assert!(EnvironmentInquirer::new("local").is_err());
+}
+
+#[test]
+fn execution_context_and_deprecation_validation() {
+    let ctx = ExecutionContext::new();
+    ctx.set("user_id", json!(1));
+    let inside = ctx.with_values(&[("user_id", json!(2)), ("role", json!("admin"))], || {
+        assert_eq!(ctx.get("role"), Some(json!("admin")));
+        ctx.get("user_id")
+    });
+    assert_eq!(inside, Some(json!(2)));
+    assert_eq!(ctx.get("user_id"), Some(json!(1)));
+    assert_eq!(ctx.get("role"), None);
+
+    let dep = Deprecation::new("2.0", "MyLib");
+    let warnings = Arc::new(Mutex::new(Vec::<String>::new()));
+    let w_cb = Arc::clone(&warnings);
+    dep.on_warn(move |msg| w_cb.lock().unwrap().push(msg.to_string()));
+
+    let msg = dep.warn("old_method is deprecated");
+    assert!(msg.contains("MyLib 2.0"));
+    dep.silence(|| {
+        dep.warn("should be silenced");
+    });
+    assert!(!dep.is_silenced());
+    assert_eq!(warnings.lock().unwrap().len(), 1);
+}
 
 #[test]
 fn benchmark_validation() {

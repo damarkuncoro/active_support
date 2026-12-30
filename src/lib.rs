@@ -76,6 +76,12 @@ pub mod lazy_load_hooks;
 pub mod file_update_checker;
 /// Structured event reporter (`EventReporter`).
 pub mod event_reporter;
+/// Environment string wrapper (`EnvironmentInquirer`).
+pub mod environment_inquirer;
+/// Scoped execution context (`ExecutionContext`).
+pub mod execution_context;
+/// Deprecation warning tracker (`Deprecation`).
+pub mod deprecation;
 
 /// `blank?`/`present?`/`presence` traits.
 pub use blank::{Blank, Present};
@@ -119,6 +125,10 @@ pub use benchmark::{measure, realtime, realtime_ms};
 pub use lazy_load_hooks::LazyLoadHooks;
 pub use file_update_checker::FileUpdateChecker;
 pub use event_reporter::{EventRecord, EventReporter, EventSubscriptionId};
+pub use environment_inquirer::EnvironmentInquirer;
+pub use execution_context::ExecutionContext;
+pub use deprecation::Deprecation;
+pub use object_ext::{to_query, to_query_with_namespace};
 /// Inflection trait.
 pub use inflections::Inflector;
 
