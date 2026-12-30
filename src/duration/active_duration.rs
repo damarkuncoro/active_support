@@ -6,7 +6,7 @@ use super::constants::{
     SECONDS_PER_DAY, SECONDS_PER_HOUR, SECONDS_PER_MINUTE, SECONDS_PER_MONTH, SECONDS_PER_WEEK,
     SECONDS_PER_YEAR,
 };
-use super::to_iso8601;
+use super::{ISO8601ParseError, parse_iso8601, to_iso8601};
 
 /// Structured duration retaining calendar parts (`years`, `months`, `weeks`, `days`,
 /// `hours`, `minutes`, `seconds`), mirroring `ActiveSupport::Duration`.
@@ -56,6 +56,11 @@ impl ActiveDuration {
     /// Construct a duration of `n` years.
     pub fn years(n: i64) -> Self {
         Self { years: n, ..Self::default() }
+    }
+
+    /// Parse an ISO 8601 duration string into an `ActiveDuration`.
+    pub fn parse(input: &str) -> Result<Self, ISO8601ParseError> {
+        parse_iso8601(input)
     }
 
     /// Total duration expressed in seconds (using Gregorian averages for months/years).

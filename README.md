@@ -10,14 +10,16 @@ use active_support::prelude::*;
 
 ## Features
 
-- **Blank/Present**: `is_blank`, `is_present`, `presence` for primitives, strings, slices, `Vec`, `HashMap`, `HashSet`, `Option`.
-- **Strings**: `StrExt` (squish, truncate, indent, at/from/to/first/last, strip_heredoc) and `Inflector` (pluralize, singularize, camelize, underscore, dasherize, titleize, demodulize, deconstantize, parameterize, classify, humanize, foreign_key, ordinalize, tableize).
-- **Arrays**: `ArrayExt` (second..fifth, forty_two, from/to, many, sole, without, split, in_groups, in_groups_of, to_sentence).
-- **Hashes**: `HashExt` (reverse_merge, slice, except, assert_valid_keys, stringify_keys, merge), plus `deep_merge`, `deep_transform_keys`, `deep_transform_values` for `serde_json::Value`, and `HashOptionExt::compact`.
-- **Numeric**: `NumericExt` (bytes..exabytes, seconds..years, ago/since/until) for integers and floats; `DurationExt` for chrono durations.
-- **Time/Date**: `TimeExt` for `DateTime<Utc>` and `DateExt` for `NaiveDate`.
-- **Enumerable**: `EnumerableExt` (sum, index_by, group_by, pluck, exclude, tally, minimum, maximum).
-- **Object**: `ObjectExt` (is_in, presence_cloned).
+- **Blank/Present**: `is_blank`, `is_present`, `presence` for primitives, strings, slices, `Vec`, `HashMap`, `HashSet`, `Option`, `Path`/`PathBuf`.
+- **Strings**: `StrExt` (squish, truncate, truncate_bytes, truncate_words, remove, exclude, indent, at/from/to/first/last, strip_heredoc, inquiry) and `Inflector` (pluralize, singularize, camelize, underscore, dasherize, titleize, demodulize, deconstantize, parameterize, classify, humanize, foreign_key, ordinalize, tableize).
+- **Arrays**: `ArrayExt` (second..fifth, forty_two, second_to_last, third_to_last, from/to, many, sole, including, without/excluding, compact_blank, split, in_groups, in_groups_of, to_sentence, inquiry), plus `array_ext::wrap` and `array_ext::extract`.
+- **Hashes**: `HashExt` (reverse_merge/with_defaults, slice, except, assert_valid_keys, stringify_keys, merge, compact_blank, transform_keys, transform_values), plus `deep_merge`, `deep_merge_with`, `deep_transform_keys`, `deep_transform_values` for `serde_json::Value`, and `HashOptionExt::compact`.
+- **Numeric**: `NumericExt` (bytes..exabytes, seconds..years, ago/since/until) for integers and floats; `IntegerExt` (is_multiple_of, ordinal, ordinalize); `DurationExt` for chrono durations.
+- **Time/Date & Duration**: `TimeExt` for `DateTime<Utc>`, `DateExt` for `NaiveDate`, and `ActiveDuration` (calendar parts, `parse` / `iso8601`).
+- **Range & Pathname**: `RangeExt` (overlaps/overlap, covers_range, sole_item, to_fs) and `PathnameExt` (existence).
+- **Enumerable & Object**: `EnumerableExt` (sum, index_by, index_with, group_by, pluck, pick, exclude, tally, minimum, maximum, many_with, in_order_of) and `ObjectExt` (is_in, presence_cloned).
+- **Inquirers, Options & Formatting**: `StringInquirer`, `ArrayInquirer`, `HashWithIndifferentAccess`, `OrderedOptions`, and `number_helper` (`number_to_delimited`, `number_to_rounded`, `number_to_percentage`, `number_to_currency`, `number_to_human_size`, `number_to_human`, `number_to_phone`).
+- **Utilities & Runtime**: `security_utils` (`secure_compare`, `fixed_length_secure_compare`), `ParameterFilter`, `BacktraceCleaner`, `Notifications`, `CacheStore` / `MemoryStore`, `atomic_write`, `ErrorReporter`, `CallbackChain`, and `TagStack`.
 
 ## Installation
 

@@ -62,6 +62,12 @@ pub mod cache;
 pub mod duration;
 /// Atomic file write helper (`atomic_write`).
 pub mod file_atomic;
+/// Thread-safe error reporting hub (`ErrorReporter`).
+pub mod error_reporter;
+/// Lifecycle callback chains (`CallbackChain`).
+pub mod callbacks;
+/// Tagged logging stack (`TagStack`).
+pub mod tagged_logging;
 
 /// `blank?`/`present?`/`presence` traits.
 pub use blank::{Blank, Present};
@@ -96,8 +102,11 @@ pub use parameter_filter::ParameterFilter;
 pub use backtrace_cleaner::BacktraceCleaner;
 pub use notifications::{Event, Notifications, SubscriptionId};
 pub use cache::{CacheStore, MemoryStore};
-pub use duration::ActiveDuration;
+pub use duration::{ActiveDuration, ISO8601ParseError, parse_iso8601};
 pub use file_atomic::atomic_write;
+pub use error_reporter::{ErrorReport, ErrorReporter, ErrorSeverity, ErrorSubscriptionId};
+pub use callbacks::CallbackChain;
+pub use tagged_logging::TagStack;
 /// Inflection trait.
 pub use inflections::Inflector;
 

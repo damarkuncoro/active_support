@@ -3,6 +3,7 @@
 mod active_duration;
 mod constants;
 mod iso8601;
+mod iso8601_parser;
 
 pub use active_duration::ActiveDuration;
 pub use constants::{
@@ -10,3 +11,4 @@ pub use constants::{
     SECONDS_PER_YEAR,
 };
 pub use iso8601::to_iso8601;
+pub use iso8601_parser::{ISO8601ParseError, parse_iso8601};
