@@ -10,7 +10,7 @@ fn main() {
     println!("upcase_first: {}", "what a lovely day".upcase_first());
     println!("downcase_first: {}", "If they enjoyed The Matrix".downcase_first());
 
-    println!("squish: {:?}", "  foo   bar  ".squish());
+    println!("squish: {}", "  foo   bar  ".squish());
     println!("truncate: {}", "hello world".truncate(8));
     println!("truncate_words: {}", "hello brave new world".truncate_words(2));
     println!("remove: {}", "hello world".remove("l"));

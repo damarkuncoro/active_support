@@ -4,7 +4,7 @@ fn main() {
     let values = [1, 2, 3, 4];
 
     println!("second: {:?}", values.second());
-    println!("last-ish second_to_last: {:?}", values.second_to_last());
+    println!("second_to_last: {:?}", values.second_to_last());
     println!("many: {}", values.many());
     println!("sole: {:?}", [42].sole());
     println!("including: {:?}", values.including(&[5, 6]));
