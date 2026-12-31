@@ -16,6 +16,10 @@ pub enum ErrorSeverity {
     Info,
 }
 
+#[cfg(test)]
+#[path = "error_reporter_id_tests.rs"]
+mod tests;
+
 /// Structured error report passed to `ErrorReporter` subscribers.
 #[derive(Debug, Clone)]
 pub struct ErrorReport {

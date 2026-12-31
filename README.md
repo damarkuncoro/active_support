@@ -114,6 +114,16 @@ cargo +nightly fuzz run <target>
 
 Each target runs until stopped. For a bounded run, add `-max_total_time=60`.
 
+Targets cover the ISO 8601 parser, `ActiveDuration` arithmetic/serialization,
+date shifts, range operations, HTML/JSON escaping, cache TTLs, message signing,
+message encryption, and number helpers. For example:
+
+```sh
+cargo +nightly fuzz run active_duration -- -max_total_time=60
+cargo +nightly fuzz run time_ext -- -max_total_time=60
+cargo +nightly fuzz run escaping -- -max_total_time=60
+```
+
 ## Documentation
 
 See `DOCUMENTATION.md` for a full 5W1H reference of every function and usage examples.

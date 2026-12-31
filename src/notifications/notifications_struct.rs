@@ -136,3 +136,7 @@ impl Notifications {
 fn s_matches(pattern: &str, name: &str) -> bool {
     name == pattern || name.contains(pattern)
 }
+
+#[cfg(test)]
+#[path = "notifications_id_tests.rs"]
+mod tests;

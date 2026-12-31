@@ -3,8 +3,9 @@ use std::thread;
 use std::time::Duration;
 
 use active_support_rs::{
-    Deprecation, EnvironmentInquirer, EventReporter, ExecutionContext, FileUpdateChecker,
-    LazyLoadHooks, measure, realtime, realtime_ms, to_query, to_query_with_namespace,
+    Deprecation, EnvironmentInquirer, ErrorReporter, ErrorSeverity, EventReporter,
+    ExecutionContext, FileUpdateChecker, LazyLoadHooks, measure, realtime, realtime_ms, to_query,
+    to_query_with_namespace,
 };
 use serde_json::json;
 
@@ -148,4 +149,44 @@ fn event_reporter_validation() {
     assert_eq!(captured[0].payload["id"], 7);
     assert_eq!(captured[0].context["request_id"], "abc-123");
     assert!(captured[0].timestamp_nanos > 0);
+}
+
+#[test]
+fn reporter_callback_panics_do_not_poison_subscriptions() {
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+
+    let events = EventReporter::new();
+    events.subscribe(|_| panic!("event listener failed"));
+    assert!(catch_unwind(AssertUnwindSafe(|| events.notify("event", json!({})))).is_err());
+    let event_id = events.subscribe(|_| {});
+    assert!(events.unsubscribe(event_id));
+
+    let errors = ErrorReporter::new();
+    errors.subscribe(|_| panic!("error listener failed"));
+    assert!(
+        catch_unwind(AssertUnwindSafe(|| {
+            errors.report("failure", false, ErrorSeverity::Error, json!({}), "test");
+        }))
+        .is_err()
+    );
+    let error_id = errors.subscribe(|_| {});
+    assert!(errors.unsubscribe(error_id));
+}
+
+#[test]
+fn concurrent_event_subscriptions_receive_distinct_ids() {
+    use std::collections::HashSet;
+
+    let reporter = EventReporter::new();
+    let workers = (0..8)
+        .map(|_| {
+            let reporter = reporter.clone();
+            thread::spawn(move || reporter.subscribe(|_| {}))
+        })
+        .collect::<Vec<_>>();
+    let ids = workers
+        .into_iter()
+        .map(|worker| worker.join().unwrap())
+        .collect::<HashSet<_>>();
+    assert_eq!(ids.len(), 8);
 }

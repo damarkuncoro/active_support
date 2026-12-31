@@ -42,10 +42,18 @@ impl MessageEncryptor {
 
     /// Encrypt raw bytes into a signed-looking three-part message.
     pub fn encrypt(&self, plaintext: &[u8]) -> Result<String, MessageError> {
+        self.encrypt_with_rng(plaintext, |nonce| {
+            getrandom_fill(nonce).map_err(|error| MessageError::Random(error.to_string()))
+        })
+    }
+
+    fn encrypt_with_rng<F>(&self, plaintext: &[u8], fill_nonce: F) -> Result<String, MessageError>
+    where
+        F: FnOnce(&mut [u8; 12]) -> Result<(), MessageError>,
+    {
         let cipher = Aes256Gcm::new_from_slice(&self.key).expect("valid 32-byte key");
         let mut nonce_bytes = [0u8; 12];
-        getrandom_fill(&mut nonce_bytes)
-            .map_err(|error| MessageError::Random(error.to_string()))?;
+        fill_nonce(&mut nonce_bytes)?;
         #[allow(deprecated)]
         let nonce = Nonce::from_slice(&nonce_bytes);
         let ciphertext = cipher
@@ -113,3 +121,7 @@ impl MessageEncryptor {
         serde_json::from_slice(&bytes).map_err(|e| MessageError::Json(e.to_string()))
     }
 }
+
+#[cfg(test)]
+#[path = "message_encryptor_tests.rs"]
+mod tests;

@@ -8,6 +8,7 @@ edition = "2024"
 cargo-fuzz = true
 
 [dependencies]
+chrono = { version = "0.4", features = ["serde"] }
 libfuzzer-sys = "0.4"
 
 [dependencies.active_support]
@@ -38,6 +39,41 @@ bench = false
 [[bin]]
 name = "number_helpers"
 path = "fuzz_targets/number_helpers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "active_duration"
+path = "fuzz_targets/active_duration.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "time_ext"
+path = "fuzz_targets/time_ext.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ranges"
+path = "fuzz_targets/ranges.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "escaping"
+path = "fuzz_targets/escaping.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cache"
+path = "fuzz_targets/cache.rs"
 test = false
 doc = false
 bench = false

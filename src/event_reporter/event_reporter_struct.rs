@@ -16,6 +16,10 @@ pub struct EventRecord {
     pub context: Map<String, Value>,
 }
 
+#[cfg(test)]
+#[path = "event_reporter_id_tests.rs"]
+mod tests;
+
 /// Opaque handle returned by `EventReporter::subscribe`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct EventSubscriptionId(u64);
