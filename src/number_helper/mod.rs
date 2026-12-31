@@ -7,6 +7,7 @@ mod number_to_human_size;
 mod number_to_percentage;
 mod number_to_phone;
 mod number_to_rounded;
+mod strip_insignificant_zeros;
 
 pub use number_to_currency::number_to_currency;
 pub use number_to_delimited::number_to_delimited;

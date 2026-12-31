@@ -16,8 +16,3 @@ pub fn json_escape(s: &str) -> String {
     }
     out
 }
-
-/// Alias of `json_escape`, mirroring `ERB::Util.j`.
-pub fn j(s: &str) -> String {
-    json_escape(s)
-}

@@ -1,19 +1,7 @@
+use super::unique_temp_path::unique_temp_path;
 use std::fs::{self, File};
 use std::io::{self, Write};
 use std::path::Path;
-use std::sync::atomic::{AtomicU64, Ordering};
-
-static TEMP_COUNTER: AtomicU64 = AtomicU64::new(0);
-
-/// Build a unique temporary path for an atomic write.
-fn unique_temp_path(parent: &Path) -> std::path::PathBuf {
-    let counter = TEMP_COUNTER.fetch_add(1, Ordering::Relaxed);
-    parent.join(format!(
-        ".atomic_write.{}.{}.tmp",
-        std::process::id(),
-        counter
-    ))
-}
 
 /// Atomically write `contents` to `path` by writing to a sibling temporary file,
 /// syncing it, and renaming it into place.
