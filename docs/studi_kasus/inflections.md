@@ -4,6 +4,10 @@ Modul ini adalah port Rust dari fitur ActiveSupport `inflections`.
 
 **Ringkasan:** Inflections ported from ActiveSupport.
 
+| Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|
+| Inflections ported from ActiveSupport. | Menyediakan API Rust untuk kebutuhan modul `inflections` dalam port ActiveSupport. | Pengguna crate dan kontributor. | Saat aplikasi membutuhkan kemampuan `inflections`. | `active_support_rs::inflections` dan implementasi di `src/`; contoh lengkap ada di halaman ini. | Impor API yang tercantum di bawah, lalu ikuti contoh penggunaan dan referensi validasi. |
+
 ## API utama
 
 - `pub use camelize::camelize;`
@@ -29,7 +33,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `inflections`.
 ## Contoh penggunaan
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     println!("{}", "post".pluralize());   // posts
@@ -43,5 +47,5 @@ fn main() {
 
 ## Catatan
 
-- Bawa trait yang diperlukan ke scope dengan `use active_support::prelude::*;`.
+- Bawa trait yang diperlukan ke scope dengan `use active_support_rs::prelude::*;`.
 - Untuk perilaku persis Rails, jalankan uji paritas: `cargo test --test parity -- --ignored`.

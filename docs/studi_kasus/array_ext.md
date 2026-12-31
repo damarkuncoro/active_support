@@ -4,6 +4,10 @@ Modul ini adalah port Rust dari fitur ActiveSupport `array_ext`.
 
 **Ringkasan:** Array core extensions from ActiveSupport.
 
+| Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|
+| Array core extensions from ActiveSupport. | Menyediakan API Rust untuk kebutuhan modul `array_ext` dalam port ActiveSupport. | Pengguna crate dan kontributor. | Saat aplikasi membutuhkan kemampuan `array_ext`. | `active_support_rs::array_ext` dan implementasi di `src/`; contoh lengkap ada di halaman ini. | Impor API yang tercantum di bawah, lalu ikuti contoh penggunaan dan referensi validasi. |
+
 ## API utama
 
 - `pub use array_ext_trait::ArrayExt;`
@@ -32,7 +36,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `array_ext`.
 ## Contoh penggunaan
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     let v = vec![1, 2, 3, 4];
@@ -47,5 +51,5 @@ fn main() {
 
 ## Catatan
 
-- Bawa trait yang diperlukan ke scope dengan `use active_support::prelude::*;`.
+- Bawa trait yang diperlukan ke scope dengan `use active_support_rs::prelude::*;`.
 - Untuk perilaku persis Rails, jalankan uji paritas: `cargo test --test parity -- --ignored`.

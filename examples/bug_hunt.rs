@@ -4,8 +4,10 @@ use std::sync::{
     atomic::{AtomicUsize, Ordering},
 };
 
+use active_support_rs::ActiveDuration;
 #[cfg(feature = "crypto")]
 use active_support_rs::MessageVerifier;
+use active_support_rs::cache::{CacheStore, MemoryStore};
 use active_support_rs::duration::parse_iso8601;
 use active_support_rs::erb_util::{html_escape_once, json_escape};
 use active_support_rs::notifications::Notifications;
@@ -47,6 +49,24 @@ fn main() {
         "large unsigned durations saturate",
         u64::MAX.seconds() == chrono::Duration::MAX
     );
+    check!(
+        "extreme signed integers saturate in the correct direction",
+        { i128::MIN.bytes() == i64::MIN && i128::MIN.days() == chrono::Duration::MIN }
+    );
+    check!("active durations saturate arithmetic without panicking", {
+        let largest = ActiveDuration::years(i64::MAX);
+        let sum = largest + ActiveDuration::years(1);
+        let difference = ActiveDuration::years(i64::MIN) - ActiveDuration::years(1);
+        sum.years == i64::MAX && difference.years == i64::MIN && largest.in_seconds() == i64::MAX
+    });
+    check!(
+        "negative and mixed-sign durations serialize consistently",
+        {
+            let negative = ActiveDuration::days(-2);
+            let mixed = ActiveDuration::years(1) + ActiveDuration::months(-1);
+            negative.iso8601() == "-P2D" && mixed.iso8601() == "PT28927206S"
+        }
+    );
 
     let date = chrono::NaiveDate::MAX;
     check!(
@@ -60,6 +80,12 @@ fn main() {
     check!("minimum previous-year delta does not panic", {
         let date = chrono::NaiveDate::from_ymd_opt(2024, 2, 29).unwrap();
         catch_unwind(|| date.prev_year(i32::MIN)).is_ok_and(|shifted| shifted == date)
+    });
+    check!("extreme day and week shifts fall back without panicking", {
+        let min = chrono::NaiveDate::MIN;
+        let max = chrono::NaiveDate::MAX;
+        catch_unwind(|| (min.prev_day(i64::MAX), max.next_day(i64::MAX)))
+            .is_ok_and(|(prev, next)| prev == min && next == max)
     });
 
     let min_date = chrono::NaiveDate::MIN;
@@ -97,6 +123,14 @@ fn main() {
     check!(
         "empty ranges are not reported as covered",
         !(0..8).covers_range(&(4..4))
+    );
+    check!(
+        "unrepresentable cache TTL does not panic or expire immediately",
+        {
+            let store = MemoryStore::new();
+            store.write_with_ttl("long-lived", 7, std::time::Duration::MAX);
+            store.read("long-lived") == Some(7)
+        }
     );
 
     #[cfg(feature = "crypto")]

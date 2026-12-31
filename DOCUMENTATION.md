@@ -1,6 +1,6 @@
-# Dokumentasi active_support (Rust)
+# Dokumentasi active_support_rs (Rust)
 
-Halaman ini mendokumentasikan setiap fungsi publik pada crate `active_support`.  
+Halaman ini mendokumentasikan fungsi publik pada crate `active_support_rs`.
 Format setiap entri: **Apa**, **Mengapa**, **Siapa**, **Kapan**, **Di mana**, **Bagaimana** (5W1H).
 
 Penggunaan umum:
@@ -259,6 +259,13 @@ use active_support_rs::prelude::*;
 | `Deprecation` | Pelapor peringatan deprecation | Meniru `Deprecation` | Developer | Saat transisi API | `deprecation` | Handler + mode `silence` |
 
 ---
+
+### Perilaku batas dan ISO 8601
+
+| Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|
+| Integer, tanggal, waktu, durasi, dan TTL memiliki fallback untuk nilai di luar rentang. | Menjaga input ekstrem agar tidak overflow atau panic. | Pengguna crate dan kontributor. | Saat nilai numerik atau pergeseran waktu sangat besar. | `numeric_ext`, `time_ext`, `duration`, dan `cache`. | Integer dijepit ke batas `i64`; operasi tanggal mengembalikan nilai asal; operasi `ActiveDuration` menjepit nilai; TTL di luar rentang `Instant` tidak kedaluwarsa. |
+| Serializer mengeluarkan representasi ISO 8601 untuk durasi bertanda. | Membuat serialisasi negatif dapat dibaca parser ISO 8601. | Pengguna `ActiveDuration`. | Saat menyimpan atau mengirim durasi. | `ActiveDuration::iso8601()` dan `duration::to_iso8601`. | Komponen yang semuanya negatif memakai tanda global seperti `-P2D`. Komponen campuran tanda diratakan menjadi detik total karena ISO 8601 tidak mendukung tanda berbeda per komponen; bulan/tahun mengikuti pendekatan `in_seconds()`. |
 
 ## 16. Tambahan inflections & core_ext
 

@@ -4,6 +4,10 @@ Modul ini adalah port Rust dari fitur ActiveSupport `number_helper`.
 
 **Ringkasan:** Number formatting helpers from `ActiveSupport::NumberHelper`.
 
+| Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|
+| Number formatting helpers from `ActiveSupport::NumberHelper`. | Menyediakan API Rust untuk kebutuhan modul `number_helper` dalam port ActiveSupport. | Pengguna crate dan kontributor. | Saat aplikasi membutuhkan kemampuan `number_helper`. | `active_support_rs::number_helper` dan implementasi di `src/`; contoh lengkap ada di halaman ini. | Impor API yang tercantum di bawah, lalu ikuti contoh penggunaan dan referensi validasi. |
+
 ## API utama
 
 - `pub use number_to_currency::number_to_currency;`
@@ -17,7 +21,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `number_helper`.
 ## Contoh penggunaan
 
 ```rust
-use active_support::number_helper;
+use active_support_rs::number_helper;
 
 fn main() {
     println!("{}", number_helper::number_to_currency(1234.5, "$", 2, ",", "."));
@@ -32,5 +36,5 @@ fn main() {
 
 ## Catatan
 
-- Bawa trait yang diperlukan ke scope dengan `use active_support::prelude::*;`.
+- Bawa trait yang diperlukan ke scope dengan `use active_support_rs::prelude::*;`.
 - Untuk perilaku persis Rails, jalankan uji paritas: `cargo test --test parity -- --ignored`.

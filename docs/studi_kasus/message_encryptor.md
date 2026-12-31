@@ -4,6 +4,10 @@ Modul ini adalah port Rust dari fitur ActiveSupport `message_encryptor`.
 
 **Ringkasan:** Mengenkripsi dan mendekripsi payload dengan AES-256-GCM.
 
+| Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|
+| Mengenkripsi dan mendekripsi payload dengan AES-256-GCM. | Menyediakan API Rust untuk kebutuhan modul `message_encryptor` dalam port ActiveSupport. | Pengguna crate dan kontributor. | Saat aplikasi membutuhkan kemampuan `message_encryptor`. | `active_support_rs::message_encryptor` dan implementasi di `src/`; contoh lengkap ada di halaman ini. | Impor API yang tercantum di bawah, lalu ikuti contoh penggunaan dan referensi validasi. |
+
 ## API utama
 
 - `pub struct MessageEncryptor { ... }`
@@ -19,7 +23,7 @@ Modul ini adalah port Rust dari fitur ActiveSupport `message_encryptor`.
 ## Contoh penggunaan
 
 ```rust
-use active_support::message_encryptor::MessageEncryptor;
+use active_support_rs::message_encryptor::MessageEncryptor;
 
 fn main() {
     let e = MessageEncryptor::new("secret");
@@ -35,5 +39,5 @@ fn main() {
 ## Catatan
 
 - `MessageEncryptor::new` uses PBKDF2-HMAC-SHA256 with the default salt `b"active_support"` and 65536 iterations. Use `with_pbkdf2` to choose them.
-- Bawa trait yang diperlukan ke scope dengan `use active_support::prelude::*;`.
+- Bawa trait yang diperlukan ke scope dengan `use active_support_rs::prelude::*;`.
 - Untuk perilaku persis Rails, jalankan uji paritas: `cargo test --test parity -- --ignored`.

@@ -38,4 +38,6 @@ fn large_unsigned_numeric_helpers_saturate() {
     assert_eq!(u64::MAX.years(), chrono::Duration::MAX);
     assert_eq!(i64::MAX.seconds(), chrono::Duration::MAX);
     assert_eq!(i64::MIN.seconds(), chrono::Duration::MIN);
+    assert_eq!(i128::MIN.bytes(), i64::MIN);
+    assert_eq!(i128::MIN.days(), chrono::Duration::MIN);
 }

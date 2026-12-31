@@ -3,7 +3,15 @@
 version = 4
 
 [[package]]
-name = "active_support"
+name = "active_support-fuzz"
+version = "0.0.0"
+dependencies = [
+ "active_support_rs",
+ "libfuzzer-sys",
+]
+
+[[package]]
+name = "active_support_rs"
 version = "0.1.1"
 dependencies = [
  "aes-gcm",
@@ -15,14 +23,6 @@ dependencies = [
  "pbkdf2",
  "serde_json",
  "sha2",
-]
-
-[[package]]
-name = "active_support-fuzz"
-version = "0.0.0"
-dependencies = [
- "active_support",
- "libfuzzer-sys",
 ]
 
 [[package]]

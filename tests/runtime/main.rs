@@ -34,6 +34,18 @@ fn duration_iso8601_parser_validation() {
     assert!(parse_iso8601("P1W2W").is_err());
     assert!(parse_iso8601("P1D2Y").is_err());
     assert!(parse_iso8601("PT1S2H").is_err());
+
+    assert_eq!(ActiveDuration::days(-2).iso8601(), "-P2D");
+    let mixed = ActiveDuration::years(1) + ActiveDuration::months(-1);
+    assert_eq!(mixed.iso8601(), "PT28927206S");
+
+    let max = ActiveDuration::years(i64::MAX);
+    assert_eq!((max + ActiveDuration::years(1)).years, i64::MAX);
+    assert_eq!(max.in_seconds(), i64::MAX);
+    assert_eq!(
+        (ActiveDuration::years(i64::MIN) - ActiveDuration::years(1)).years,
+        i64::MIN
+    );
 }
 
 #[test]

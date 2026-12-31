@@ -145,6 +145,9 @@ fn cache_memory_store_validation() {
     assert_eq!(store.len(), entries_before_cleanup - 1);
     assert!(!store.exist("temp2"));
 
+    store.write_with_ttl("long-lived", "value".to_string(), Duration::MAX);
+    assert_eq!(store.read("long-lived"), Some("value".to_string()));
+
     assert!(store.delete("k"));
     assert!(!store.delete("missing"));
     store.clear();
@@ -169,6 +172,11 @@ fn duration_and_file_atomic_validation() {
     assert_eq!(ActiveDuration::hours(2).in_minutes(), 120.0);
     assert_eq!(ActiveDuration::days(1).in_hours(), 24.0);
     assert_eq!(ActiveDuration::hours(12).in_days(), 0.5);
+    assert_eq!(ActiveDuration::days(-2).iso8601(), "-P2D");
+    assert_eq!(
+        (ActiveDuration::years(1) + ActiveDuration::months(-1)).iso8601(),
+        "PT28927206S"
+    );
 
     let now = chrono::Utc::now();
     assert!(ActiveDuration::minutes(5).ago() < now);

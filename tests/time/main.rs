@@ -139,3 +139,16 @@ fn calendar_ends_work_at_chrono_max_date() {
     assert_eq!(max_date.end_of_month(), max_date);
     assert_eq!(max_date.end_of_quarter(), max_date);
 }
+
+#[test]
+fn date_shifts_at_chrono_bounds_do_not_panic() {
+    let min_date = NaiveDate::MIN;
+    let max_date = NaiveDate::MAX;
+
+    assert_eq!(min_date.prev_day(1), min_date);
+    assert_eq!(max_date.next_day(1), max_date);
+    assert_eq!(min_date.prev_day(i64::MAX), min_date);
+    assert_eq!(max_date.next_day(i64::MAX), max_date);
+    assert!(min_date.beginning_of_week() <= min_date);
+    assert!(max_date.end_of_week() >= max_date);
+}

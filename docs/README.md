@@ -1,4 +1,4 @@
-# Dokumentasi `active_support`
+# Dokumentasi `active_support_rs`
 
 Folder ini berisi panduan penggunaan dan studi kasus.
 
@@ -9,7 +9,7 @@ Folder ini berisi panduan penggunaan dan studi kasus.
 ## Contoh singkat
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     println!("{}", "post".pluralize());
