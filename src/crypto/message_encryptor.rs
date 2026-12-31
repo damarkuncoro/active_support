@@ -9,7 +9,7 @@ use sha2::Sha256;
 /// Encrypts and decrypts messages, mirroring `ActiveSupport::MessageEncryptor`.
 ///
 /// ```
-/// use active_support::MessageEncryptor;
+/// use active_support_rs::MessageEncryptor;
 /// let encryptor = MessageEncryptor::new("secret");
 /// let encrypted = encryptor.encrypt_str("hello").unwrap();
 /// assert_eq!(encryptor.decrypt_str(&encrypted).unwrap(), "hello");
@@ -44,7 +44,8 @@ impl MessageEncryptor {
     pub fn encrypt(&self, plaintext: &[u8]) -> Result<String, MessageError> {
         let cipher = Aes256Gcm::new_from_slice(&self.key).expect("valid 32-byte key");
         let mut nonce_bytes = [0u8; 12];
-        getrandom_fill(&mut nonce_bytes).expect("rng");
+        getrandom_fill(&mut nonce_bytes)
+            .map_err(|error| MessageError::Random(error.to_string()))?;
         #[allow(deprecated)]
         let nonce = Nonce::from_slice(&nonce_bytes);
         let ciphertext = cipher

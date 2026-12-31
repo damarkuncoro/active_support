@@ -34,16 +34,20 @@ impl DateExt for NaiveDate {
         date_ops::prev_month(*self, n)
     }
     fn next_year(&self, n: i32) -> Self {
-        date_ops::shift_year(*self, n)
+        date_ops::shift_year(*self, i64::from(n))
     }
     fn prev_year(&self, n: i32) -> Self {
-        date_ops::shift_year(*self, -n)
+        date_ops::shift_year(*self, -i64::from(n))
     }
     fn next_day(&self, n: i64) -> Self {
-        *self + Duration::days(n)
+        Duration::try_days(n)
+            .and_then(|delta| self.checked_add_signed(delta))
+            .unwrap_or(*self)
     }
     fn prev_day(&self, n: i64) -> Self {
-        *self - Duration::days(n)
+        Duration::try_days(n)
+            .and_then(|delta| self.checked_sub_signed(delta))
+            .unwrap_or(*self)
     }
     fn monday(&self) -> Self {
         self.beginning_of_week()

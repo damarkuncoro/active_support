@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- The crate package is named `active_support_rs` because `active_support` is
+  already in use on crates.io. Add `active_support_rs` as the dependency and
+  import it as `active_support_rs` in Rust code.
+- Restore coverage for cache expiration and cleanup, notifications, duration
+  helpers, file updates, and string and object extensions.
+- CI now checks Rust 1.85, tests builds with and without default features, and
+  checks formatting and Clippy on stable Rust.
+
 ## 0.1.1
 
 - Add runnable examples and CI build step.

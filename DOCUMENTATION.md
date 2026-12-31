@@ -6,7 +6,7 @@ Format setiap entri: **Apa**, **Mengapa**, **Siapa**, **Kapan**, **Di mana**, **
 Penggunaan umum:
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 ```
 
 ---
@@ -285,9 +285,9 @@ Di `Cargo.toml` proyek Anda:
 
 ```toml
 [dependencies]
-active_support = { path = "../active_support" }
+active_support_rs = { path = "../active_support" }
 # atau dari crates.io jika sudah dipublikasikan:
-# active_support = "0.1"
+# active_support_rs = "0.1"
 ```
 
 ## 2. Impor trait
@@ -295,13 +295,13 @@ active_support = { path = "../active_support" }
 Gunakan prelude untuk mengimpor semua trait sekaligus:
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 ```
 
 Atau impor trait tertentu:
 
 ```rust
-use active_support::{StrExt, Blank, NumericExt};
+use active_support_rs::{StrExt, Blank, NumericExt};
 ```
 
 ## 3. Panggil method pada nilai
@@ -320,7 +320,7 @@ println!("{}", s.camelize()); // HelloWorld
 ## Blank / Present
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     let text = "   ";
@@ -334,7 +334,7 @@ fn main() {
 ## String Inflections
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     println!("{}", "post".pluralize());            // posts
@@ -359,7 +359,7 @@ fn main() {
 ## Array
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     let v = [1, 2, 3, 4];
@@ -376,7 +376,7 @@ fn main() {
 ## Hash
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 use std::collections::HashMap;
 
 fn main() {
@@ -389,7 +389,7 @@ fn main() {
 
     // deep merge JSON
     use serde_json::json;
-    use active_support::hash_ext::deep_merge;
+    use active_support_rs::hash_ext::deep_merge;
     let a = json!({"a": {"b": 1}, "c": 2});
     let b = json!({"a": {"d": 3}, "c": 4});
     let m = deep_merge(&a, &b);
@@ -400,7 +400,7 @@ fn main() {
 ## Numeric
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 use chrono::Utc;
 
 fn main() {
@@ -416,7 +416,7 @@ fn main() {
 ## Time / Date
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 use chrono::{Utc, NaiveDate, Timelike};
 
 fn main() {
@@ -435,7 +435,7 @@ fn main() {
 ## Enumerable
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     let v = [1, 2, 2, 3];
@@ -454,7 +454,7 @@ fn main() {
 ## Object
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     let v = [1, 2, 3];
@@ -468,6 +468,6 @@ fn main() {
 
 ## Tips
 
-- Jika method ambigu (mis. `without`, `many`) karena beberapa trait mengimplementasikannya, panggil secara eksplisit: `active_support::ArrayExt::without(&s, &[2])`.
+- Jika method ambigu (mis. `without`, `many`) karena beberapa trait mengimplementasikannya, panggil secara eksplisit: `active_support_rs::ArrayExt::without(&s, &[2])`.
 - Pastikan trait (`StrExt`, `Blank`, dll.) berada dalam scope, jika tidak method tidak tersedia.
 - Gunakan `prelude::*` untuk kemudahan.

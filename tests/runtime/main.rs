@@ -1,7 +1,7 @@
 use std::sync::{Arc, Mutex};
 
-use active_support::error_reporter::DEFAULT_SOURCE;
-use active_support::{
+use active_support_rs::error_reporter::DEFAULT_SOURCE;
+use active_support_rs::{
     ActiveDuration, CallbackChain, ErrorReporter, ErrorSeverity, TagStack, parse_iso8601,
 };
 use serde_json::json;
@@ -29,6 +29,11 @@ fn duration_iso8601_parser_validation() {
     assert!(parse_iso8601("P1W2D").is_err());
     assert!(parse_iso8601("P1DT").is_err());
     assert!(parse_iso8601("1Y").is_err());
+    assert!(parse_iso8601("P1D2D").is_err());
+    assert!(parse_iso8601("PT1H2H").is_err());
+    assert!(parse_iso8601("P1W2W").is_err());
+    assert!(parse_iso8601("P1D2Y").is_err());
+    assert!(parse_iso8601("PT1S2H").is_err());
 }
 
 #[test]

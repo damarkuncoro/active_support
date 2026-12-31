@@ -86,13 +86,18 @@ impl ActiveDuration {
 
     /// Total duration expressed in seconds (using Gregorian averages for months/years).
     pub fn in_seconds(&self) -> i64 {
-        self.years * SECONDS_PER_YEAR
-            + self.months * SECONDS_PER_MONTH
-            + self.weeks * SECONDS_PER_WEEK
-            + self.days * SECONDS_PER_DAY
-            + self.hours * SECONDS_PER_HOUR
-            + self.minutes * SECONDS_PER_MINUTE
-            + self.seconds
+        [
+            (self.years, SECONDS_PER_YEAR),
+            (self.months, SECONDS_PER_MONTH),
+            (self.weeks, SECONDS_PER_WEEK),
+            (self.days, SECONDS_PER_DAY),
+            (self.hours, SECONDS_PER_HOUR),
+            (self.minutes, SECONDS_PER_MINUTE),
+        ]
+        .into_iter()
+        .fold(self.seconds, |total, (value, scale)| {
+            total.saturating_add(value.saturating_mul(scale))
+        })
     }
 
     /// Total duration expressed in fractional minutes.
@@ -117,22 +122,32 @@ impl ActiveDuration {
 
     /// Convert to a `chrono::Duration`.
     pub fn to_chrono(&self) -> Duration {
-        Duration::seconds(self.in_seconds())
+        let seconds = self.in_seconds();
+        Duration::try_seconds(seconds).unwrap_or(if seconds < 0 {
+            Duration::MIN
+        } else {
+            Duration::MAX
+        })
     }
 
     /// Timestamp `self` before now (UTC).
     pub fn ago(&self) -> DateTime<Utc> {
-        Utc::now() - self.to_chrono()
+        let now = Utc::now();
+        now.checked_sub_signed(self.to_chrono()).unwrap_or(now)
     }
 
     /// Timestamp `self` after `reference`.
     pub fn since(&self, reference: DateTime<Utc>) -> DateTime<Utc> {
-        reference + self.to_chrono()
+        reference
+            .checked_add_signed(self.to_chrono())
+            .unwrap_or(reference)
     }
 
     /// Timestamp `self` before `reference`.
     pub fn until(&self, reference: DateTime<Utc>) -> DateTime<Utc> {
-        reference - self.to_chrono()
+        reference
+            .checked_sub_signed(self.to_chrono())
+            .unwrap_or(reference)
     }
 }
 
@@ -141,13 +156,13 @@ impl Add for ActiveDuration {
 
     fn add(self, rhs: Self) -> Self::Output {
         Self {
-            years: self.years + rhs.years,
-            months: self.months + rhs.months,
-            weeks: self.weeks + rhs.weeks,
-            days: self.days + rhs.days,
-            hours: self.hours + rhs.hours,
-            minutes: self.minutes + rhs.minutes,
-            seconds: self.seconds + rhs.seconds,
+            years: self.years.saturating_add(rhs.years),
+            months: self.months.saturating_add(rhs.months),
+            weeks: self.weeks.saturating_add(rhs.weeks),
+            days: self.days.saturating_add(rhs.days),
+            hours: self.hours.saturating_add(rhs.hours),
+            minutes: self.minutes.saturating_add(rhs.minutes),
+            seconds: self.seconds.saturating_add(rhs.seconds),
         }
     }
 }
@@ -157,13 +172,13 @@ impl Sub for ActiveDuration {
 
     fn sub(self, rhs: Self) -> Self::Output {
         Self {
-            years: self.years - rhs.years,
-            months: self.months - rhs.months,
-            weeks: self.weeks - rhs.weeks,
-            days: self.days - rhs.days,
-            hours: self.hours - rhs.hours,
-            minutes: self.minutes - rhs.minutes,
-            seconds: self.seconds - rhs.seconds,
+            years: self.years.saturating_sub(rhs.years),
+            months: self.months.saturating_sub(rhs.months),
+            weeks: self.weeks.saturating_sub(rhs.weeks),
+            days: self.days.saturating_sub(rhs.days),
+            hours: self.hours.saturating_sub(rhs.hours),
+            minutes: self.minutes.saturating_sub(rhs.minutes),
+            seconds: self.seconds.saturating_sub(rhs.seconds),
         }
     }
 }

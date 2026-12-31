@@ -1,3 +1,4 @@
+use std::collections::HashSet;
 use std::fmt;
 
 use super::ActiveDuration;
@@ -45,6 +46,9 @@ pub fn parse_iso8601(input: &str) -> Result<ActiveDuration, ISO8601ParseError> {
     let mut has_time = false;
     let mut has_date_non_week = false;
     let mut has_week = false;
+    let mut seen_units = HashSet::new();
+    let mut last_date_order = None;
+    let mut last_time_order = None;
     let mut d = ActiveDuration::default();
 
     while !rest.is_empty() {
@@ -70,6 +74,30 @@ pub fn parse_iso8601(input: &str) -> Result<ActiveDuration, ISO8601ParseError> {
 
         let unit = after_num.chars().next().ok_or_else(|| err(""))?;
         rest = &after_num[unit.len_utf8()..];
+
+        let order = match (in_time, unit) {
+            (false, 'W') => 0,
+            (false, 'Y') => 1,
+            (false, 'M') => 2,
+            (false, 'D') => 3,
+            (true, 'H') => 1,
+            (true, 'M') => 2,
+            (true, 'S') => 3,
+            _ => return Err(err("")),
+        };
+        let last_order = if in_time {
+            &mut last_time_order
+        } else {
+            &mut last_date_order
+        };
+        if last_order.is_some_and(|last| order <= last) {
+            return Err(err("components are out of order"));
+        }
+        *last_order = Some(order);
+
+        if !seen_units.insert((in_time, unit)) {
+            return Err(err("contains a duplicate component"));
+        }
 
         let signed = val.checked_mul(sign).ok_or_else(|| err("overflow"))?;
         has_any = true;

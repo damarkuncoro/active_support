@@ -1,5 +1,5 @@
-use active_support::prelude::*;
-use chrono::{Datelike, NaiveDate, Timelike, Utc};
+use active_support_rs::prelude::*;
+use chrono::{Datelike, NaiveDate, TimeZone, Timelike, Utc};
 
 #[test]
 fn time_validation() {
@@ -117,4 +117,25 @@ fn time_validation() {
         d.end_of_quarter(),
         NaiveDate::from_ymd_opt(2024, 3, 31).unwrap()
     );
+}
+
+#[test]
+fn calendar_overflow_falls_back_without_panicking() {
+    let datetime = Utc.with_ymd_and_hms(2024, 2, 29, 12, 0, 0).unwrap();
+    assert_eq!(datetime.next_quarter(u32::MAX), datetime);
+    assert_eq!(datetime.prev_quarter(u32::MAX), datetime);
+    assert_eq!(datetime.next_year(i32::MAX), datetime);
+    assert_eq!(datetime.prev_year(i32::MIN), datetime);
+    assert_eq!(datetime.advance(0, 0, i32::MAX, 0, 0, 0), datetime);
+
+    let date = datetime.date_naive();
+    assert_eq!(date.next_year(i32::MAX), date);
+    assert_eq!(date.prev_year(i32::MIN), date);
+}
+
+#[test]
+fn calendar_ends_work_at_chrono_max_date() {
+    let max_date = NaiveDate::MAX;
+    assert_eq!(max_date.end_of_month(), max_date);
+    assert_eq!(max_date.end_of_quarter(), max_date);
 }

@@ -17,6 +17,17 @@ struct Subscriber {
     callback: Listener,
 }
 
+struct SubscriptionCleanup<'a> {
+    notifications: &'a Notifications,
+    id: SubscriptionId,
+}
+
+impl Drop for SubscriptionCleanup<'_> {
+    fn drop(&mut self) {
+        self.notifications.unsubscribe(self.id);
+    }
+}
+
 /// Thread-safe instrumentation bus mirroring `ActiveSupport::Notifications`.
 #[derive(Clone, Default)]
 pub struct Notifications {
@@ -41,8 +52,17 @@ impl Notifications {
         F: Fn(&Event) + Send + Sync + 'static,
     {
         let mut inner = self.inner.lock().expect("notifications lock poisoned");
-        inner.next_id += 1;
-        let id = SubscriptionId(inner.next_id);
+        let id = loop {
+            inner.next_id = inner.next_id.wrapping_add(1);
+            let candidate = SubscriptionId(inner.next_id);
+            if inner
+                .subscribers
+                .iter()
+                .all(|subscriber| subscriber.id != candidate)
+            {
+                break candidate;
+            }
+        };
         inner.subscribers.push(Subscriber {
             id,
             pattern: pattern.map(ToOwned::to_owned),
@@ -105,9 +125,11 @@ impl Notifications {
         G: FnOnce() -> R,
     {
         let id = self.subscribe(pattern, callback);
-        let result = f();
-        self.unsubscribe(id);
-        result
+        let _cleanup = SubscriptionCleanup {
+            notifications: self,
+            id,
+        };
+        f()
     }
 }
 

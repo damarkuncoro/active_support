@@ -1,5 +1,5 @@
-use active_support::prelude::*;
-use active_support::number_helper;
+use active_support_rs::number_helper;
+use active_support_rs::prelude::*;
 
 fn main() {
     println!("bytes: {}", 2.megabytes());

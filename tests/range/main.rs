@@ -1,7 +1,8 @@
-use active_support::prelude::*;
-use active_support::range_ext::SoleItemExpectedError;
+use active_support_rs::prelude::*;
+use active_support_rs::range_ext::SoleItemExpectedError;
 
 #[test]
+#[allow(clippy::reversed_empty_ranges)]
 fn range_validation() {
     assert!((1..5).overlaps(&(4..6)));
     assert!((1..5).overlap(&(4..6)));

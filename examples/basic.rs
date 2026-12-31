@@ -1,4 +1,4 @@
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     println!("{}", "post".pluralize());
@@ -8,6 +8,6 @@ fn main() {
     println!("{:?}", values.to_sentence());
     println!(
         "{}",
-        active_support::number_helper::number_to_delimited(1_234_567.0, ",", ".")
+        active_support_rs::number_helper::number_to_delimited(1_234_567.0, ",", ".")
     );
 }

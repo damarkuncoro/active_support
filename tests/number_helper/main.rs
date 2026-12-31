@@ -1,4 +1,4 @@
-use active_support::number_helper::{
+use active_support_rs::number_helper::{
     number_to_currency, number_to_delimited, number_to_human, number_to_human_size,
     number_to_percentage, number_to_phone, number_to_rounded,
 };
@@ -7,7 +7,7 @@ use active_support::number_helper::{
 fn number_helper_validation() {
     assert_eq!(number_to_delimited(1234567.89, ",", "."), "1,234,567.89");
     assert_eq!(number_to_delimited(-9876.5, ".", ","), "-9.876,5");
-    assert_eq!(number_to_rounded(3.14159, 2), "3.14");
+    assert_eq!(number_to_rounded(123.4567, 2), "123.46");
     assert_eq!(number_to_percentage(99.567, 1), "99.6%");
     assert_eq!(number_to_currency(1234.5, "$", 2, ",", "."), "$1,234.50");
     assert_eq!(number_to_currency(-1234.5, "$", 2, ",", "."), "-$1,234.50");

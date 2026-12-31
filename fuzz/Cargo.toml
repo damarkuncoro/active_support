@@ -11,6 +11,7 @@ cargo-fuzz = true
 libfuzzer-sys = "0.4"
 
 [dependencies.active_support]
+package = "active_support_rs"
 path = ".."
 
 [[bin]]

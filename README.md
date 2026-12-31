@@ -1,11 +1,11 @@
-# active_support
+# active_support_rs
 
 A Rust port of Ruby on Rails' ActiveSupport core extensions.
 
 ActiveSupport adds convenience methods to core classes. Rust cannot monkey-patch core types, so this crate provides **extension traits** instead. Bring them into scope with the prelude:
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 ```
 
 ## Features
@@ -27,14 +27,14 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-active_support = "0.1"
+active_support_rs = "0.1"
 ```
 
 Or use a local path:
 
 ```toml
 [dependencies]
-active_support = { path = "../active_support" }
+active_support_rs = { path = "../active_support" }
 ```
 
 ## Features
@@ -45,13 +45,13 @@ To use only the core helpers and skip crypto dependencies:
 
 ```toml
 [dependencies]
-active_support = { version = "0.1", default-features = false }
+active_support_rs = { version = "0.1", default-features = false }
 ```
 
 ## Quick Example
 
 ```rust
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     println!("{}", "post".pluralize());          // posts
@@ -64,15 +64,43 @@ fn main() {
 
 ## Examples
 
-Run the included examples with Cargo:
+Run any of the included examples with Cargo:
 
 ```sh
 cargo run --example basic
-cargo run --example crypto
+cargo run --example time_and_duration
+cargo run --example cache
+cargo run --example bug_hunt
+cargo run --example bug_hunt --no-default-features
 ```
 
-- `examples/basic.rs`: strings, inflection, arrays, and number formatting.
+- `examples/basic.rs`: Strings, inflection, arrays, and number formatting.
+- `examples/blank.rs`: `Blank` & `Present` traits (`is_blank`, `is_present`, `presence`).
+- `examples/strings.rs`: String extensions & inflections (`squish`, `truncate`, `remove`, etc.).
+- `examples/arrays.rs`: Array extensions (`second`, `sole`, `without`, `to_sentence`, etc.).
+- `examples/hashes.rs`: Hash extensions (`reverse_merge`, `slice`, `except`, `stringify_keys`, etc.).
+- `examples/numbers.rs`: Numeric extensions (`megabytes`, `ordinalize`, `seconds`, etc.).
+- `examples/time_and_duration.rs`: Time & Date extensions (`TimeExt`, `DateExt`, `DurationExt`, `beginning_of_day`, etc.).
+- `examples/enumerable.rs`: Enumerable extensions (`sum`, `index_by`, `group_by`, `pluck`, `tally`, `minimum`, `maximum`).
+- `examples/object_ext.rs`: Object extensions (`is_in`, `presence_cloned`, `presence_in`).
+- `examples/cache.rs`: In-memory caching with `MemoryStore` & `CacheStore` (`read`, `write`, `fetch`, `write_with_ttl`).
+- `examples/notifications.rs`: ActiveSupport Notifications & Instrumentation (`subscribe`, `instrument`).
+- `examples/callbacks.rs`: `CallbackChain` for `before` & `after` lifecycle hooks.
+- `examples/ranges.rs`: `RangeExt` (`overlaps`, `covers_range`, `to_fs`).
+- `examples/inquirers.rs`: `StringInquirer`, `EnvironmentInquirer`, and `ArrayInquirer`.
+- `examples/parameter_filter.rs`: Sensitive parameter filtering (`ParameterFilter`).
+- `examples/deprecation.rs`: Deprecation warning tracking & silencing (`Deprecation`).
+- `examples/erb_util.rs`: ERB utilities (`html_escape`, `json_escape`).
 - `examples/crypto.rs`: `MessageVerifier` and `MessageEncryptor`.
+- `examples/benchmark.rs`: Monotonic benchmarking (`measure`, `realtime`, `realtime_ms`).
+- `examples/number_helper.rs`: Comprehensive number helper formatting (`number_to_currency`, `number_to_phone`, etc.).
+- `examples/indifferent_access.rs`: String-keyed map `HashWithIndifferentAccess`.
+- `examples/ordered_options.rs`: Insertion-ordered options map `OrderedOptions`.
+- `examples/backtrace_cleaner.rs`: Backtrace line filter & silencer `BacktraceCleaner`.
+- `examples/error_reporter.rs`: Thread-safe error reporting bus `ErrorReporter`.
+- `examples/lazy_load_hooks.rs`: Component lazy load hook registry `LazyLoadHooks`.
+- `examples/security_utils.rs`: Constant-time string comparison `secure_compare`.
+- `examples/bug_hunt.rs`: Edge-case and deterministic parser probes for numeric, date, range, escaping, crypto, and notification behavior.
 
 
 ## Fuzzing

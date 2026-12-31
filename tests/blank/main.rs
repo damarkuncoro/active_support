@@ -1,4 +1,4 @@
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 #[test]
 fn blank_validation() {
@@ -6,7 +6,7 @@ fn blank_validation() {
     assert!("   ".is_blank());
     assert!(!"x".is_blank());
     assert!("x".is_present());
-    assert!("   ".is_present() == false);
+    assert!(!"   ".is_present());
     assert_eq!("".presence(), None);
     assert!("".presence().is_none());
     assert!("ok".presence().is_some());

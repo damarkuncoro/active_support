@@ -87,7 +87,7 @@ impl<V: Clone> CacheStore<V> for MemoryStore<V> {
             key.to_string(),
             Entry {
                 value,
-                expires_at: Some(Instant::now() + ttl),
+                expires_at: Instant::now().checked_add(ttl),
             },
         );
     }

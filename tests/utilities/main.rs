@@ -1,9 +1,9 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-use active_support::prelude::*;
-use active_support::security_utils::{fixed_length_secure_compare, secure_compare};
-use active_support::{HashWithIndifferentAccess, OrderedOptions};
+use active_support_rs::prelude::*;
+use active_support_rs::security_utils::{fixed_length_secure_compare, secure_compare};
+use active_support_rs::{HashWithIndifferentAccess, OrderedOptions};
 
 #[test]
 fn utilities_validation() {
@@ -24,7 +24,7 @@ fn utilities_validation() {
     assert!("ééé".truncate_bytes(2, "...").is_err());
 
     // ArrayInquirer & ArrayExt additions
-    let items = vec!["phone", "tablet"];
+    let items = ["phone", "tablet"];
     let ai = items.inquiry();
     assert!(ai.any());
     assert!(ai.is("phone"));
@@ -38,12 +38,12 @@ fn utilities_validation() {
     assert_eq!(nums.including(&[5, 6]), vec![1, 2, 3, 4, 5, 6]);
     assert_eq!(nums.excluding(&[2, 4]), vec![1, 3]);
     assert_eq!(
-        active_support::array_ext::wrap(None::<i32>),
+        active_support_rs::array_ext::wrap(None::<i32>),
         Vec::<i32>::new()
     );
-    assert_eq!(active_support::array_ext::wrap(Some(7)), vec![7]);
+    assert_eq!(active_support_rs::array_ext::wrap(Some(7)), vec![7]);
     let mut mixed = vec![1, 2, 3, 4, 5];
-    let odds = active_support::array_ext::extract(&mut mixed, |x| x % 2 == 1);
+    let odds = active_support_rs::array_ext::extract(&mut mixed, |x| x % 2 == 1);
     assert_eq!(odds, vec![1, 3, 5]);
     assert_eq!(mixed, vec![2, 4]);
 
@@ -65,7 +65,7 @@ fn utilities_validation() {
 
     let a = serde_json::json!({"a": 100, "c": {"x": 1}});
     let b = serde_json::json!({"a": 250, "c": {"x": 2, "y": 3}});
-    let dm = active_support::hash_ext::deep_merge_with(&a, &b, &|_k, va, vb| {
+    let dm = active_support_rs::hash_ext::deep_merge_with(&a, &b, &|_k, va, vb| {
         serde_json::json!(va.as_i64().unwrap() + vb.as_i64().unwrap())
     });
     assert_eq!(dm["a"], 350);

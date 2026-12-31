@@ -10,7 +10,7 @@ type HmacSha256 = Hmac<Sha256>;
 /// Signs and verifies messages, mirroring `ActiveSupport::MessageVerifier`.
 ///
 /// ```
-/// use active_support::MessageVerifier;
+/// use active_support_rs::MessageVerifier;
 /// let verifier = MessageVerifier::new("secret");
 /// let signed = verifier.generate_str("hello");
 /// assert_eq!(verifier.verify_str(&signed).unwrap(), "hello");

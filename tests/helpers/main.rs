@@ -2,7 +2,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
-use active_support::{
+use active_support_rs::{
     Deprecation, EnvironmentInquirer, EventReporter, ExecutionContext, FileUpdateChecker,
     LazyLoadHooks, measure, realtime, realtime_ms, to_query, to_query_with_namespace,
 };
@@ -117,7 +117,6 @@ fn file_update_checker_validation() {
     assert!(!checker.is_updated());
     assert_eq!(checker.execute_if_updated(|| 1), None);
 
-    thread::sleep(Duration::from_millis(20));
     let new_file = dir.join("extra.txt");
     let mut checker2 = FileUpdateChecker::new([file.clone(), new_file.clone()]);
     std::fs::write(&new_file, b"added").unwrap();

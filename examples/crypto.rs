@@ -1,5 +1,7 @@
-use active_support::{MessageEncryptor, MessageVerifier};
+#[cfg(feature = "crypto")]
+use active_support_rs::{MessageEncryptor, MessageVerifier};
 
+#[cfg(feature = "crypto")]
 fn main() {
     let verifier = MessageVerifier::new("secret");
     let signed = verifier.generate_str("hello");
@@ -14,3 +16,6 @@ fn main() {
     println!("encrypted: {}", encrypted);
     println!("decrypted: {}", encryptor.decrypt_str(&encrypted).unwrap());
 }
+
+#[cfg(not(feature = "crypto"))]
+fn main() {}

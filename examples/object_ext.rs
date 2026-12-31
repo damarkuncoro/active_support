@@ -1,4 +1,4 @@
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 
 fn main() {
     let values = [1, 2, 3];

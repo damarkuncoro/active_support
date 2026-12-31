@@ -1,41 +1,61 @@
 #![cfg(feature = "crypto")]
-use active_support::message_encryptor::MessageEncryptor;
-use serde_json::json;
+
+use active_support_rs::MessageEncryptor;
 
 #[test]
 fn encryptor_roundtrip_bytes() {
-    let e = MessageEncryptor::new("secret");
-    let encrypted = e.encrypt(b"hello").unwrap();
-    assert_eq!(e.decrypt(&encrypted).unwrap(), b"hello");
+    let key = [9u8; 32];
+    let encryptor = MessageEncryptor::from_key(key);
+    let payload = b"secret payload 123";
+
+    let encrypted = encryptor.encrypt(payload).unwrap();
+    let decrypted = encryptor.decrypt(&encrypted).unwrap();
+    assert_eq!(decrypted, payload);
 }
 
 #[test]
 fn encryptor_roundtrip_str() {
-    let e = MessageEncryptor::new("secret");
-    let encrypted = e.encrypt_str("hello").unwrap();
-    assert_eq!(e.decrypt_str(&encrypted).unwrap(), "hello");
+    let key = [42u8; 32];
+    let encryptor = MessageEncryptor::from_key(key);
+    let secret = "top secret string";
+
+    let encrypted = encryptor.encrypt_str(secret).unwrap();
+    let decrypted = encryptor.decrypt_str(&encrypted).unwrap();
+    assert_eq!(decrypted, secret);
 }
 
 #[test]
 fn encryptor_roundtrip_json() {
-    let e = MessageEncryptor::new("secret");
-    let value = json!({"user": 1});
-    let encrypted = e.encrypt_json(&value).unwrap();
-    assert_eq!(e.decrypt_json(&encrypted).unwrap(), value);
-}
+    let key = [7u8; 32];
+    let encryptor = MessageEncryptor::from_key(key);
+    let val = serde_json::json!({"user_id": 42, "role": "admin"});
 
-#[test]
-fn encryptor_rejects_tampering() {
-    let e = MessageEncryptor::new("secret");
-    let mut encrypted = e.encrypt_str("hello").unwrap();
-    encrypted.push('x');
-    assert!(e.decrypt(&encrypted).is_err());
+    let encrypted = encryptor.encrypt_json(&val).unwrap();
+    let decrypted: serde_json::Value = encryptor.decrypt_json(&encrypted).unwrap();
+    assert_eq!(decrypted, val);
 }
 
 #[test]
 fn encryptor_rejects_wrong_secret() {
-    let e1 = MessageEncryptor::new("secret");
-    let e2 = MessageEncryptor::new("other");
-    let encrypted = e1.encrypt_str("hello").unwrap();
-    assert!(e2.decrypt(&encrypted).is_err());
+    let key1 = [1u8; 32];
+    let key2 = [2u8; 32];
+    let enc1 = MessageEncryptor::from_key(key1);
+    let enc2 = MessageEncryptor::from_key(key2);
+
+    let encrypted = enc1.encrypt_str("hello").unwrap();
+    assert!(enc2.decrypt_str(&encrypted).is_err());
+}
+
+#[test]
+fn encryptor_rejects_tampering() {
+    let key = [5u8; 32];
+    let encryptor = MessageEncryptor::from_key(key);
+    let mut encrypted = encryptor.encrypt_str("data").unwrap();
+
+    // Tamper with base64 string
+    if let Some(ch) = encrypted.pop() {
+        let new_ch = if ch == 'A' { 'B' } else { 'A' };
+        encrypted.push(new_ch);
+    }
+    assert!(encryptor.decrypt_str(&encrypted).is_err());
 }

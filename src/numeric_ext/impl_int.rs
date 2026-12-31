@@ -1,54 +1,57 @@
 use super::constants::{DAYS_PER_MONTH, DAYS_PER_YEAR, EB, GB, KB, MB, PB, TB};
 use super::{ByteSizeExt, TimeDurationExt};
+use super::{duration_with_bound, to_i64_saturating};
 use chrono::Duration;
 
 macro_rules! impl_numeric_int {
     ($t:ty) => {
         impl ByteSizeExt for $t {
             fn bytes(&self) -> i64 {
-                *self as i64
+                to_i64_saturating(*self)
             }
             fn kilobytes(&self) -> i64 {
-                (*self as i64).saturating_mul(KB)
+                to_i64_saturating(*self).saturating_mul(KB)
             }
             fn megabytes(&self) -> i64 {
-                (*self as i64).saturating_mul(MB)
+                to_i64_saturating(*self).saturating_mul(MB)
             }
             fn gigabytes(&self) -> i64 {
-                (*self as i64).saturating_mul(GB)
+                to_i64_saturating(*self).saturating_mul(GB)
             }
             fn terabytes(&self) -> i64 {
-                (*self as i64).saturating_mul(TB)
+                to_i64_saturating(*self).saturating_mul(TB)
             }
             fn petabytes(&self) -> i64 {
-                (*self as i64).saturating_mul(PB)
+                to_i64_saturating(*self).saturating_mul(PB)
             }
             fn exabytes(&self) -> i64 {
-                (*self as i64).saturating_mul(EB)
+                to_i64_saturating(*self).saturating_mul(EB)
             }
         }
 
         impl TimeDurationExt for $t {
             fn seconds(&self) -> Duration {
-                Duration::seconds(*self as i64)
+                duration_with_bound(to_i64_saturating(*self), Duration::try_seconds)
             }
             fn minutes(&self) -> Duration {
-                Duration::minutes(*self as i64)
+                duration_with_bound(to_i64_saturating(*self), Duration::try_minutes)
             }
             fn hours(&self) -> Duration {
-                Duration::hours(*self as i64)
+                duration_with_bound(to_i64_saturating(*self), Duration::try_hours)
             }
             fn days(&self) -> Duration {
-                Duration::days(*self as i64)
+                duration_with_bound(to_i64_saturating(*self), Duration::try_days)
             }
             fn weeks(&self) -> Duration {
-                Duration::weeks(*self as i64)
+                duration_with_bound(to_i64_saturating(*self), Duration::try_weeks)
             }
             fn months(&self) -> Duration {
-                Duration::days((*self as i64).saturating_mul(DAYS_PER_MONTH))
+                let days = to_i64_saturating(*self).saturating_mul(DAYS_PER_MONTH);
+                duration_with_bound(days, Duration::try_days)
             }
             fn years(&self) -> Duration {
-                Duration::days((*self as i64).saturating_mul(DAYS_PER_YEAR))
+                let days = to_i64_saturating(*self).saturating_mul(DAYS_PER_YEAR);
+                duration_with_bound(days, Duration::try_days)
             }
         }
     };

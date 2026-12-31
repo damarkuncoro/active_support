@@ -41,19 +41,29 @@ impl TimeExt for DateTime<Utc> {
         self.beginning_of_week()
     }
     fn sunday(&self) -> Self {
-        self.beginning_of_week() + Duration::days(6)
+        self.beginning_of_week()
+            .checked_add_signed(Duration::days(6))
+            .unwrap_or(*self)
     }
     fn next_day(&self, n: i64) -> Self {
-        *self + Duration::days(n)
+        Duration::try_days(n)
+            .and_then(|delta| self.checked_add_signed(delta))
+            .unwrap_or(*self)
     }
     fn prev_day(&self, n: i64) -> Self {
-        *self - Duration::days(n)
+        Duration::try_days(n)
+            .and_then(|delta| self.checked_sub_signed(delta))
+            .unwrap_or(*self)
     }
     fn next_week(&self, n: i64) -> Self {
-        *self + Duration::weeks(n)
+        Duration::try_weeks(n)
+            .and_then(|delta| self.checked_add_signed(delta))
+            .unwrap_or(*self)
     }
     fn prev_week(&self, n: i64) -> Self {
-        *self - Duration::weeks(n)
+        Duration::try_weeks(n)
+            .and_then(|delta| self.checked_sub_signed(delta))
+            .unwrap_or(*self)
     }
     fn next_month(&self, n: u32) -> Self {
         self.checked_add_months(Months::new(n)).unwrap_or(*self)
@@ -62,16 +72,26 @@ impl TimeExt for DateTime<Utc> {
         self.checked_sub_months(Months::new(n)).unwrap_or(*self)
     }
     fn next_year(&self, n: i32) -> Self {
-        self.with_year(self.year() + n).unwrap_or(*self)
+        self.year()
+            .checked_add(n)
+            .and_then(|year| self.with_year(year))
+            .unwrap_or(*self)
     }
     fn prev_year(&self, n: i32) -> Self {
-        self.with_year(self.year() - n).unwrap_or(*self)
+        self.year()
+            .checked_sub(n)
+            .and_then(|year| self.with_year(year))
+            .unwrap_or(*self)
     }
     fn next_quarter(&self, n: u32) -> Self {
-        self.checked_add_months(Months::new(n * 3)).unwrap_or(*self)
+        n.checked_mul(3)
+            .and_then(|months| self.checked_add_months(Months::new(months)))
+            .unwrap_or(*self)
     }
     fn prev_quarter(&self, n: u32) -> Self {
-        self.checked_sub_months(Months::new(n * 3)).unwrap_or(*self)
+        n.checked_mul(3)
+            .and_then(|months| self.checked_sub_months(Months::new(months)))
+            .unwrap_or(*self)
     }
     fn seconds_since_midnight(&self) -> i64 {
         self.time().num_seconds_from_midnight() as i64

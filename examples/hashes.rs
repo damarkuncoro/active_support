@@ -1,4 +1,4 @@
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 use std::collections::HashMap;
 
 fn main() {
@@ -12,5 +12,8 @@ fn main() {
     println!("except: {:?}", map.except(&["a"]));
     println!("stringify_keys: {:?}", map.stringify_keys());
     println!("transform_values: {:?}", map.transform_values(|v| v * 10));
-    println!("assert_valid_keys: {:?}", map.assert_valid_keys(&["a", "b"]));
+    println!(
+        "assert_valid_keys: {:?}",
+        map.assert_valid_keys(&["a", "b"])
+    );
 }

@@ -1,4 +1,4 @@
-use active_support::prelude::*;
+use active_support_rs::prelude::*;
 use chrono::Utc;
 
 #[test]
@@ -28,4 +28,14 @@ fn numeric_validation() {
     assert_eq!(1.5.kilobytes(), (1.5 * 1024.0) as i64);
     assert_eq!(10.exabytes(), i64::MAX);
     assert_eq!(1.petabytes(), 1_125_899_906_842_624);
+}
+
+#[test]
+fn large_unsigned_numeric_helpers_saturate() {
+    assert_eq!(u64::MAX.bytes(), i64::MAX);
+    assert_eq!(u64::MAX.kilobytes(), i64::MAX);
+    assert_eq!(u64::MAX.seconds(), chrono::Duration::MAX);
+    assert_eq!(u64::MAX.years(), chrono::Duration::MAX);
+    assert_eq!(i64::MAX.seconds(), chrono::Duration::MAX);
+    assert_eq!(i64::MIN.seconds(), chrono::Duration::MIN);
 }

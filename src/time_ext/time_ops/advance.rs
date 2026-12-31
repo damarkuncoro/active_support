@@ -12,7 +12,11 @@ pub(crate) fn advance(
 ) -> DateTime<Utc> {
     let mut out = dt;
     if years != 0 {
-        out = out.with_year(out.year() + years).unwrap_or(out);
+        out = out
+            .year()
+            .checked_add(years)
+            .and_then(|year| out.with_year(year))
+            .unwrap_or(out);
     }
     if months != 0 {
         if months > 0 {
@@ -25,8 +29,16 @@ pub(crate) fn advance(
                 .unwrap_or(out);
         }
     }
-    out + Duration::days(days)
-        + Duration::hours(hours)
-        + Duration::minutes(minutes)
-        + Duration::seconds(seconds)
+    for delta in [
+        Duration::try_days(days),
+        Duration::try_hours(hours),
+        Duration::try_minutes(minutes),
+        Duration::try_seconds(seconds),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        out = out.checked_add_signed(delta).unwrap_or(out);
+    }
+    out
 }

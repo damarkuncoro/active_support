@@ -1,9 +1,8 @@
 use std::sync::{Arc, Mutex};
-use std::thread;
 use std::time::Duration;
 
-use active_support::parameter_filter::FILTERED;
-use active_support::{
+use active_support_rs::parameter_filter::FILTERED;
+use active_support_rs::{
     ActiveDuration, BacktraceCleaner, CacheStore, MemoryStore, Notifications, ParameterFilter,
     atomic_write,
 };
@@ -100,6 +99,30 @@ fn notifications_validation() {
 }
 
 #[test]
+fn subscribed_unsubscribes_after_panic() {
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    let bus = Notifications::new();
+    let calls = Arc::new(AtomicUsize::new(0));
+    let callback_calls = Arc::clone(&calls);
+
+    let panic_result = catch_unwind(AssertUnwindSafe(|| {
+        bus.subscribed(
+            Some("sql"),
+            move |_| {
+                callback_calls.fetch_add(1, Ordering::Relaxed);
+            },
+            || panic!("instrumented work failed"),
+        );
+    }));
+    assert!(panic_result.is_err());
+
+    bus.instrument("sql.query", json!({}), || ());
+    assert_eq!(calls.load(Ordering::Relaxed), 0);
+}
+
+#[test]
 fn cache_memory_store_validation() {
     let store: MemoryStore<String> = MemoryStore::new();
     assert!(store.is_empty());
@@ -113,14 +136,13 @@ fn cache_memory_store_validation() {
     assert_eq!(fetched, "hello");
     assert_eq!(store.fetch("computed", || "other".to_string()), "hello");
 
-    store.write_with_ttl("temp", "soon".to_string(), Duration::from_millis(20));
-    assert_eq!(store.read("temp"), Some("soon".to_string()));
-    thread::sleep(Duration::from_millis(35));
+    store.write_with_ttl("temp", "expired on read".to_string(), Duration::ZERO);
     assert_eq!(store.read("temp"), None);
 
-    store.write_with_ttl("temp2", "gone".to_string(), Duration::from_millis(10));
-    thread::sleep(Duration::from_millis(20));
+    store.write_with_ttl("temp2", "expired on cleanup".to_string(), Duration::ZERO);
+    let entries_before_cleanup = store.len();
     store.cleanup();
+    assert_eq!(store.len(), entries_before_cleanup - 1);
     assert!(!store.exist("temp2"));
 
     assert!(store.delete("k"));

@@ -1,17 +1,17 @@
-//! `active_support`: a Rust port of Ruby on Rails' ActiveSupport core extensions.
+//! `active_support_rs`: a Rust port of Ruby on Rails' ActiveSupport core extensions.
 //!
 //! ActiveSupport adds convenience methods to core classes. In Rust we cannot
 //! monkey-patch, so this crate provides extension traits instead. Bring them
 //! into scope with the prelude:
 //!
 //! ```rust
-//! use active_support::prelude::*;
+//! use active_support_rs::prelude::*;
 //! ```
 //!
 //! or import individual traits:
 //!
 //! ```rust
-//! use active_support::StrExt;
+//! use active_support_rs::StrExt;
 //! ```
 
 mod internal;
@@ -30,6 +30,9 @@ pub mod blank;
 pub mod cache;
 /// Lifecycle callback chains (`CallbackChain`).
 pub mod callbacks;
+/// Cryptography helpers (feature `crypto`).
+#[cfg(feature = "crypto")]
+pub mod crypto;
 /// Deprecation warning tracker (`Deprecation`).
 pub mod deprecation;
 /// Structured calendar duration with ISO 8601 serialization (`ActiveDuration`).
@@ -58,9 +61,6 @@ pub mod hash_with_indifferent_access;
 pub mod inflections;
 /// Lazy load hook registry (`LazyLoadHooks`).
 pub mod lazy_load_hooks;
-/// Cryptography helpers (feature `crypto`).
-#[cfg(feature = "crypto")]
-pub mod crypto;
 #[cfg(feature = "crypto")]
 pub use crypto::message_encryptor;
 #[cfg(feature = "crypto")]
@@ -103,6 +103,12 @@ pub use benchmark::{measure, realtime, realtime_ms};
 pub use blank::{Blank, Present};
 pub use cache::{CacheStore, MemoryStore};
 pub use callbacks::CallbackChain;
+#[cfg(feature = "crypto")]
+pub use crypto::MessageError;
+#[cfg(feature = "crypto")]
+pub use crypto::message_encryptor::MessageEncryptor;
+#[cfg(feature = "crypto")]
+pub use crypto::message_verifier::MessageVerifier;
 pub use deprecation::Deprecation;
 pub use duration::{ActiveDuration, ISO8601ParseError, parse_iso8601};
 /// Enumerable extension trait.
@@ -121,12 +127,6 @@ pub use hash_with_indifferent_access::HashWithIndifferentAccess;
 /// Inflection trait.
 pub use inflections::Inflector;
 pub use lazy_load_hooks::LazyLoadHooks;
-#[cfg(feature = "crypto")]
-pub use crypto::MessageError;
-#[cfg(feature = "crypto")]
-pub use crypto::message_encryptor::MessageEncryptor;
-#[cfg(feature = "crypto")]
-pub use crypto::message_verifier::MessageVerifier;
 pub use notifications::{Event, Notifications, SubscriptionId};
 /// Numeric extension traits.
 pub use numeric_ext::{

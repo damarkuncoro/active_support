@@ -66,8 +66,17 @@ impl ErrorReporter {
         F: Fn(&ErrorReport) + Send + Sync + 'static,
     {
         let mut inner = self.inner.lock().expect("error reporter lock poisoned");
-        inner.next_id += 1;
-        let id = ErrorSubscriptionId(inner.next_id);
+        let id = loop {
+            inner.next_id = inner.next_id.wrapping_add(1);
+            let candidate = ErrorSubscriptionId(inner.next_id);
+            if inner
+                .subscribers
+                .iter()
+                .all(|subscriber| subscriber.id != candidate)
+            {
+                break candidate;
+            }
+        };
         inner.subscribers.push(Subscriber {
             id,
             callback: Arc::new(callback),
